@@ -93,7 +93,9 @@ class Env:
         self.idx_of = {c: i for i, c in enumerate(self.ids)}
         self.data, self.split = data, split
         if data == "v1":
-            items = [json.loads(l) for l in open(ROOT / "data/eval/evalset_v1.jsonl", encoding="utf-8")]
+            ev = os.environ.get("FINSIGHT_EVALSET", "evalset_v1")  # evalset_v1_1 for the 13-week dev comparisons
+            items = [json.loads(l) for l in open(ROOT / f"data/eval/{ev}.jsonl", encoding="utf-8")]
+            items = [x for x in items if (x.get("review") or {}).get("status") != "discarded"]
             items = [x for x in items if x.get("split") == split and x["type"] in (1, 2, 3, 4) and x["gold_chunk_ids"]]
             self.q = [x["question"] for x in items]
             self.gold = [set(x["gold_chunk_ids"]) for x in items]

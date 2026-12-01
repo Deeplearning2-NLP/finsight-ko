@@ -115,6 +115,9 @@ def tally_pairs(d: Path) -> list[str]:
     return out
 
 
+EVAL_REVIEWERS = ["백윤우", "박채영"]
+
+
 def tally_eval(d: Path) -> list[str]:
     key = json.loads((d / "review_key_eval.json").read_text())
     meta = {}
@@ -122,7 +125,7 @@ def tally_eval(d: Path) -> list[str]:
     if ev.exists():
         meta = {x["qid"]: x for x in map(json.loads, open(ev, encoding="utf-8"))}
     sheets = {}
-    for r in ("백윤우", "박채영"):
+    for r in EVAL_REVIEWERS:
         f = d / f"review_eval_{r}.csv"
         if f.exists():
             sheets[r] = {row["qid"]: row for row in read(f)}
@@ -141,7 +144,7 @@ def tally_eval(d: Path) -> list[str]:
     if CONSENSUS:
         out += ["", f"- 일치도: {CONS_NOTE}"]
     elif len(vals) == 2:
-        A, B = vals["백윤우"], vals["박채영"]
+        A, B = vals[EVAL_REVIEWERS[0]], vals[EVAL_REVIEWERS[1]]
         qs = key["qids"]
         out += ["", "| 항목 | Cohen's κ | 일치율 p_o | n |", "|---|---|---|---|"]
         for c, (_, labs) in cols.items():
@@ -181,13 +184,16 @@ def main():
     ap.add_argument("--dir", default=str(ROOT / "docs/deliverables"))
     ap.add_argument("--out", default=str(ROOT / "docs/deliverables/review_tally.md"))
     ap.add_argument("--consensus", action="store_true", help="joint judgement: do not report kappa")
+    ap.add_argument("--eval-reviewers", nargs=2, default=EVAL_REVIEWERS, help="sheet names review_eval_<name>.csv (human test: A B)")
+    ap.add_argument("--no-pairs", action="store_true", help="skip the training-pair part (human test cross-check)")
     a = ap.parse_args()
     global CONSENSUS
     CONSENSUS = a.consensus
+    EVAL_REVIEWERS[:] = a.eval_reviewers
     d = Path(a.dir)
     lines = ["# 사람 검수 집계", "", "`scripts/tally_human_review.py" + (" --consensus" if CONSENSUS else "") +
              "`로 생성. 비율 옆 괄호는 Wilson 95% 신뢰구간." + (" **3인(임병건·백윤우·박채영) 합의 판정이며, 독립 κ가 아니다.**" if CONSENSUS else ""), ""]
-    lines += tally_pairs(d) + tally_eval(d)
+    lines += ([] if a.no_pairs else tally_pairs(d)) + tally_eval(d)
     Path(a.out).write_text("\n".join(lines) + "\n", encoding="utf-8")
     print("\n".join(lines))
 
