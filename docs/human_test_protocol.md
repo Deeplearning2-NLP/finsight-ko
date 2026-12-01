@@ -40,6 +40,17 @@
 - **수치 검증 (RQ2):** 수치 문항에서 LLM 단독 / RAG / RAG + OpenDART를 돌린다(EXAONE-3.5-7.8B, greedy, 중간과 같은 프롬프트). 6계정 안·밖을 **나눠서** 보고한다. 6계정 밖 문항은 OpenDART 조회기가 "조회 불가"로 판단하면 RAG 답을 쓴다(중간과 같은 규칙).
 - 미세조정 모델 후보는 중간 보고서의 M3 hard다. 13주차 G3(필터 후 재학습)가 dev에서 채택되더라도 그 모델은 **보조 행**으로만 넣고, 주 비교는 위 표대로 한다.
 
+## 3.1 실행 (한 줄)
+시트를 다 채우면 서버에서 아래를 실행한다. tmux 안에서 돌므로 VPN이 끊겨도 계속 진행된다.
+
+```bash
+tmux new -d -s human "bash scripts/human_test_run.sh"
+```
+
+- 진행 상황은 `outputs/midterm/logs/human_test.log`에 남는다.
+- 각 단계는 잠금 파일로 한 번만 돌고, 끝나면 `docs/final/fig_main_gain.png`에 사람 test 행이 추가된다.
+- 교차 검수 κ는 시트 2장을 채운 뒤 `python scripts/tally_human_review.py --dir docs/deliverables/human_test --eval-reviewers A B --no-pairs --out docs/deliverables/human_test/review_tally.md`로 잰다.
+
 ## 4. 보고
 - 결과 표에는 세 평가셋을 나란히 둔다: 자체 LLM 평가셋 v1 test(첫 사용), FinDartBench test(첫 사용), 사람 작성 새 test.
 - 사람 문항 결과가 나오기 전 숫자는 "LLM 생성 평가셋"과 "공개 벤치마크" 결과로만 쓴다.

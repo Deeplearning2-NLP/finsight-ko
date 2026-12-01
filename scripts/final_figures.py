@@ -162,7 +162,7 @@ def fig_g3():
         ax.text(hi + 0.002, yi, f"{mean:.3f}", va="center", fontsize=8.5)
     ax.set_yticks(y)
     ax.set_yticklabels([r[0] for r in rows])
-    ax.set_xlabel("FinDartBench dev dense MRR@10 (점 = seed 3개 평균, 선 = 최소–최대)")
+    ax.set_xlabel("FinDartBench dev 672, dense MRR@10\n점 = seed 3개 평균, 선 = 최소-최대")
     save(fig, "fig_g3_filter")
 
 
