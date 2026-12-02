@@ -120,8 +120,10 @@ class Env:
             self.types = np.zeros(len(Q), int)
             self.origin = np.array(["fdb"] * len(Q))
             self.clusters = Q.ctx_id.to_numpy()
-            self.bm_rows = None if CORPUS_TAG else \
+            # FinDartBench train (I3 analysis dev) has no precomputed BM25 rows -> computed on demand and cached
+            self.bm_rows = None if (CORPUS_TAG or split not in ("dev", "test")) else \
                 {q: r for q, r in zip(self.q, np.load(P / "r1_bm25_scores.npz")[split].astype(np.float32))}
+            self.ctx = Q.ctx_id.tolist()
         self._bm = None
         self._dense: dict[str, dict[str, np.ndarray]] = {}
         self._rr_cache: dict[str, dict] = {}

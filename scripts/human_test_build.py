@@ -22,7 +22,7 @@ def main():
     corpus = pd.read_json(ROOT / "data/processed/corpus_a.jsonl", lines=True, dtype={"chunk_id": str})
     ids, text = set(corpus.chunk_id), dict(zip(corpus.chunk_id, corpus.text))
     rows = list(csv.DictReader(open(D / "human_test_sheet.csv", encoding="utf-8-sig")))
-    col = {k: next(c for c in rows[0] if c.startswith(k)) for k in ("질문", "회사", "사업연도", "OpenDART", "정답", "근거", "메모")}
+    col = {k: next(c for c in rows[0] if c.startswith(k)) for k in ("질문", "회사", "사업연도", "수치 출처", "정답", "근거", "메모")}
     items, problems = [], []
     for r in rows:
         q = r[col["질문"]].strip()
@@ -39,7 +39,8 @@ def main():
         val = parse_krw(ans.replace(" ", "")) if t in (1, 2, 3) else None
         x = {"qid": f"human-{int(r['번호']):03d}", "type": t, "question": q, "corp": corps, "fiscal_year": years,
              "gold_chunk_ids": [g for g in gold if g in ids], "answer_text": ans, "answer_value": val, "answer_alt": None,
-             "in_6_accounts": r[col["OpenDART"]].strip().upper().startswith("Y"), "writer": r["작성자"],
+             "num_group": {"6계정": "6계정 안", "확장": "계정 확장", "본문": "API 밖"}.get(r[col["수치 출처"]].strip()[:3].strip(), "미기재"),
+             "in_6_accounts": r[col["수치 출처"]].strip().startswith("6계정"), "writer": r["작성자"],
              "generated_by": f"human:{r['작성자']}", "origin": "human", "split": "human_test", "notes": r[col["메모"]],
              "review": {"status": "pending", "history": []}}
         if t in (1, 2, 3) and val is not None and gold and not any(f"{round(abs(val) / u):,}" in text[g] for g in gold if g in text for u in (1, 1e3, 1e6, 1e8)):
