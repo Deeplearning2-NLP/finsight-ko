@@ -83,12 +83,13 @@ def tally_pairs(d: Path) -> list[str]:
         for row in read(f):
             lab[(r, row["pair_id"])] = norm(row["판정(답가능/베끼기/모호/오류)"], PAIR_LABELS)
             fmt[row["pair_id"]] = row["질문 형식"]
-    out = ["## 학습 쌍 사람 검수 (99쌍, " + ("3인 합의 판정" if CONSENSUS else "3명") + ")", ""]
+    total = sum(len(v) for v in key["own"].values())
+    out = [f"## 학습 쌍 사람 검수 ({total}쌍, " + ("3인 합의 판정" if CONSENSUS else "3명 독립 판정, 겹친 쌍으로 κ") + ")", ""]
     final = {p: lab.get((r, p)) for r, ps in key["own"].items() for p in ps}
     judged = {p: v for p, v in final.items() if v}
     n = len(judged)
     c = Counter(judged.values())
-    out += [f"- 판정 완료 {n}/99쌍 (미판정 {99 - n})", "", "| 판정 | 비율 [95% CI] |", "|---|---|"]
+    out += [f"- 판정 완료 {n}/{total}쌍 (미판정 {total - n})", "", "| 판정 | 비율 [95% CI] |", "|---|---|"]
     for l in PAIR_LABELS:
         out.append(f"| {l} | {fmt_rate(c[l], n)} |")
     out.append(f"| **사용 가능 (답가능+베끼기)** | {fmt_rate(c['답가능'] + c['베끼기'], n)} |")
@@ -186,6 +187,7 @@ def main():
     ap.add_argument("--consensus", action="store_true", help="joint judgement: do not report kappa")
     ap.add_argument("--eval-reviewers", nargs=2, default=EVAL_REVIEWERS, help="sheet names review_eval_<name>.csv (human test: A B)")
     ap.add_argument("--no-pairs", action="store_true", help="skip the training-pair part (human test cross-check)")
+    ap.add_argument("--no-eval", action="store_true", help="skip the eval-set part (training-pair round 2)")
     a = ap.parse_args()
     global CONSENSUS
     CONSENSUS = a.consensus
@@ -193,7 +195,7 @@ def main():
     d = Path(a.dir)
     lines = ["# 사람 검수 집계", "", "`scripts/tally_human_review.py" + (" --consensus" if CONSENSUS else "") +
              "`로 생성. 비율 옆 괄호는 Wilson 95% 신뢰구간." + (" **3인(임병건·백윤우·박채영) 합의 판정이며, 독립 κ가 아니다.**" if CONSENSUS else ""), ""]
-    lines += ([] if a.no_pairs else tally_pairs(d)) + tally_eval(d)
+    lines += ([] if a.no_pairs else tally_pairs(d)) + ([] if a.no_eval else tally_eval(d))
     Path(a.out).write_text("\n".join(lines) + "\n", encoding="utf-8")
     print("\n".join(lines))
 
