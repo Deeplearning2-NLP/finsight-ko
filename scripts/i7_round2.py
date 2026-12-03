@@ -121,30 +121,52 @@ def main(paths):
             base = base[base.corp_name.isin(corps)]
         if years:
             base = base[base.fiscal_year.isin(years)]
-        greps = re.findall(r"--grep\s+(\S+)", x["메모"])
-        req = re.sub(r"--grep\s+\S+|\[재검색\]", " ", x["메모"]).strip()
-        q = (x["질문"] + " " + req).strip()
-        sel = base
-        for g in greps:
-            m = sel[sel.text.str.contains(g, regex=False)]
-            sel = m if not m.empty else sel
-        x["grep_note"] = (f"--grep {' / '.join(greps)}: {len(sel)}청크" if greps else "grep 없음") + (f", 요청문 '{req[:40]}'을 질의에 붙임" if req else "")
-        x["B"] = bm25(sel, q, K, exclude=picked)
-        x["A"] = picked
+        cross = [g for g in re.findall(r"\d{14}_\d{4}", x["메모"]) if g in by_id and g not in picked]
+        greps = [g.strip() for g in re.findall(r"--grep\s+(.+?)(?=\s*(?:교차근거|\.\s|\.$|;|\n|$))", x["메모"]) if g.strip()]
+        # query = question + grep words + the request sentences ("…필요"); explanations ("제외", "확인") are left out
+        need = [t.strip() for t in re.split(r"(?<=[.;])\s+", re.sub(r"\[재검색\]|--grep.*", " ", x["메모"])) if "필요" in t]
+        q = " ".join([x["질문"]] + greps + need).strip()
+
+        def narrow(frame):
+            notes = []
+            for g in greps:
+                for how, m in (("구절", frame.text.str.contains(g, regex=False)),
+                               ("모든 낱말", np.logical_and.reduce([frame.text.str.contains(w, regex=False) for w in g.split()])),
+                               ("한 낱말 이상", np.logical_or.reduce([frame.text.str.contains(w, regex=False) for w in g.split()]))):
+                    if m.any():
+                        frame = frame[m]
+                        notes.append(f"'{g}' {how} 일치")
+                        break
+                else:
+                    notes.append(f"'{g}' 일치 없음 → 거르지 않음")
+            return frame, notes
+
+        sel, notes = narrow(base)
+        x["grep_note"] = (", ".join(notes) + f" → {len(sel)}청크" if greps else "grep 없음") + (" · 요청문을 질의에 붙임" if need else "")
+        x["A"] = picked + cross
+        x["B"] = [(g, sc, "") for g, sc in bm25(sel, q, K, exclude=x["A"])]
+        if len(x["B"]) < K:  # few chunks match the keyword -> fill up from the unrestricted company/year search
+            x["B"] += [(g, sc, "키워드 밖") for g, sc in bm25(base, q, K - len(x["B"]), exclude=x["A"] + [g for g, _, _ in x["B"]])]
         x["C"] = {}
-        if x["유형"] == "기업 비교" and len(corps) >= 2 and picked:
-            have = {by_id[g]["corp_name"] for g in picked}
-            for co in corps:
-                if co not in have:
-                    s2 = c[(c.corp_name == co) & (c.fiscal_year.isin(years) if years else True)]
-                    for g in greps:
-                        m = s2[s2.text.str.contains(g, regex=False)]
-                        s2 = m if not m.empty else s2
-                    secs = {by_id[g]["section_path"] for g in picked}
-                    same = bm25(s2[s2.section_path.isin(secs)], q, K // 2)  # parallel table of the other company
-                    rest = bm25(s2, q, K - len(same), exclude=[g for g, _ in same])
-                    x["C"][co] = [(g, sc, "같은 섹션") for g, sc in same] + [(g, sc, "") for g, sc in rest]
-            one_co += bool(x["C"])
+        if x["유형"] == "기업 비교" and len(corps) >= 2:
+            have = {by_id[g]["corp_name"] for g in x["A"]}
+            if len(have & set(corps)) < len(corps):
+                secs = {by_id[g]["section_path"] for g in x["A"]}
+                for co in corps:
+                    if co in have:
+                        continue
+                    s2 = c[c.corp_name == co]
+                    if years:
+                        s2 = s2[s2.fiscal_year.isin(years)]
+                    s0 = s2
+                    s2, _ = narrow(s2)
+                    same = bm25(s2[s2.section_path.isin(secs)], q, K // 2) if secs else []  # parallel table
+                    rest = bm25(s2, q, K - len(same), exclude=[g for g, _ in same] + x["A"])
+                    lst = [(g, sc, "같은 섹션") for g, sc in same] + [(g, sc, "") for g, sc in rest]
+                    if len(lst) < K:
+                        lst += [(g, sc, "키워드 밖") for g, sc in bm25(s0, q, K - len(lst), exclude=x["A"] + [g for g, _, _ in lst])]
+                    x["C"][co] = lst
+                one_co += 1
         by_w.setdefault(x["작성자"], []).append(x)
     for w, its in by_w.items():
         write_book(D / f"evidence2_{w}.xlsx", its, by_id, c)
@@ -198,8 +220,9 @@ def write_book(path, items, by_id, c):
                 if cont:
                     rc = by_id[cont]
                     sh.append([f"{tag} → 다음 청크 (같은 섹션 표, 이어질 수 있음)", cont, rc["corp_name"], rc["fiscal_year"], rc["section_path"], "", rc["text"]])
-        block("A. 팀이 고른 청크 (본문 전체)", [("고름", g, "") for g in x["A"]])
-        block(f"B. 다시 찾은 후보 {K}개 ({x['grep_note']})", [(f"후보 {i}", g, s) for i, (g, s) in enumerate(x["B"], 1)])
+        block("A. 팀이 고른 청크 + 메모의 교차근거 (본문 전체)", [("고름" if g in split(x["근거 ID"]) else "교차근거", g, "") for g in x["A"]])
+        block(f"B. 다시 찾은 후보 {K}개 ({x['grep_note']})",
+              [(f"후보 {i}" + (f" ({t})" if t else ""), g, sc) for i, (g, sc, t) in enumerate(x["B"], 1)])
         for co, lst in x["C"].items():
             block(f"C. 다른 회사 후보: {co} ({K}개, 앞쪽은 팀이 고른 청크와 같은 섹션)",
                   [(f"{co} {i}" + (f" ({t})" if t else ""), g, sc) for i, (g, sc, t) in enumerate(lst, 1)])
