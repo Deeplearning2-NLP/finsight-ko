@@ -109,6 +109,9 @@ def numeric_gen():
     chunks = {x["qid"]: [c[:3000] for c in ctx.get(x["qid"], {"chunks": []})["chunks"]] for x in its}
     s0 = run([nq.prompt_s0(x["question"]) for x in its])
     s1 = run([nq.prompt_s1(x["question"], chunks[x["qid"]]) for x in its])
+    # auxiliary (12/3, before the lock): same top-5 chunk ids, text from the unit-fixed corpus; ranking unchanged
+    fixed = pd.read_json(ROOT / "data/processed/corpus_a_unitfix_AB.jsonl", lines=True, dtype={"chunk_id": str}).set_index("chunk_id").text
+    s1u = run([nq.prompt_s1(x["question"], [fixed[c][:3000] for c in ctx.get(x["qid"], {"chunk_ids": []})["chunk_ids"]]) for x in its])
     plans = run([nq.prompt_plan(x["question"]) for x in its])
     fin = nq.load_fin()
     old = [nq.execute(nq.parse_json(p), fin) for p in plans]
@@ -122,7 +125,7 @@ def numeric_gen():
     s1w = dict(zip([x["qid"] for x in wq], run([nq.prompt_s1(x["question"], [c["text"][:3000] for c in wd[x["qid"]]]) for x in wq])))
     with open(OUT / "numeric_raw.jsonl", "w", encoding="utf-8") as f:
         for i, x in enumerate(its):
-            f.write(json.dumps({"qid": x["qid"], "s0": s0[i], "s1": s1[i], "plan": plans[i],
+            f.write(json.dumps({"qid": x["qid"], "s0": s0[i], "s1": s1[i], "s1_unitfix": s1u[i], "plan": plans[i],
                                 "tool_old": {"key": old[i][0], "trace": old[i][2]},
                                 "tool": {"key": new[i][0], "facts": new[i][1], "trace": new[i][2]}, "s2_explain": expl.get(i),
                                 "wrong_docs": [c["chunk_id"] for c in wd.get(x["qid"], [])], "s1_wrongdoc": s1w.get(x["qid"])},
@@ -149,7 +152,8 @@ def numeric_grade():
         res = {"n": len(rows)}
         cols = {"LLM 단독": [key_of(r["s0"]) for r in rows], "RAG": [key_of(r["s1"]) for r in rows],
                 "RAG + OpenDART (중간 방식)": [r["tool_old"]["key"] if r["tool_old"]["key"] is not None else key_of(r["s1"]) for r in rows],
-                "RAG + OpenDART (12/2 개선, 주 결과)": [r["tool"]["key"] if r["tool"]["key"] is not None else key_of(r["s1"]) for r in rows]}
+                "RAG + OpenDART (12/2 개선, 주 결과)": [r["tool"]["key"] if r["tool"]["key"] is not None else key_of(r["s1"]) for r in rows],
+                "검색 RAG (단위 수정 근거, 보조)": [key_of(r["s1_unitfix"]) for r in rows]}
         for k, vals in cols.items():
             res[k] = {"정답": sum(ok(v, x(r), False) for v, r in zip(vals, rows)),
                       "자릿수 무시 정답": sum(ok(v, x(r), True) for v, r in zip(vals, rows)), "답함": sum(v is not None for v in vals)}
@@ -178,6 +182,7 @@ def numeric_grade():
         out[grp] = res
     una = [r for r in raw if its[r["qid"]]["type"] == 5]
     out["답 없는 질문 거절"] = {"LLM 단독": sum(key_of(r["s0"]) is None for r in una), "RAG": sum(key_of(r["s1"]) is None for r in una),
+                           "검색 RAG (단위 수정 근거, 보조)": sum(key_of(r["s1_unitfix"]) is None for r in una),
                            "OpenDART 잘못 조회 (개선)": sum(r["tool"]["key"] is not None for r in una), "n": len(una)}
     (OUT / "numeric.json").write_text(json.dumps(out, ensure_ascii=False, indent=1))
     print(json.dumps(out, ensure_ascii=False, indent=1))
