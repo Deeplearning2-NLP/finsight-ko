@@ -4,8 +4,10 @@
   * unanswerable items 92/93/95/96: regex search over every chunk of that company-year report (all sections, tables
     included). If no topic match has the requested detail within +-WIN characters, the answer becomes '확인할 수 없음',
     gold stays empty, and the search expression with hit counts is appended to the memo. Otherwise the item stays pending.
-  * item 20: the LG전자 2022 separate income-statement chunk holding 매출액 27,791,746 (section '4. 재무제표') is added
-    to the gold ids; the team's answer is kept.
+  * items the team marked [ID매핑대기] (20, 40): the chunk holding the value is located by section + regex (MAP) and
+    added to the gold ids; the team's answer is kept. 20 = LG전자/현대자동차 2022 separate income statements.
+  * a question the team rewrote is accepted only if the memo records 'original → new'; the sheet's question column
+    is updated and '질문을 고쳤나' gets 'original → new'.
   * item 90: not merged; evidence3_90.xlsx shows full-text candidates for '장애, 재해복구, 이중화, 백업, 비상' (+ nearest
     related passages) in 두나무 2022 so the team can pick evidence or rewrite the question.
 Only regex and Kiwi BM25 over the corpus are used; no question text enters a system under test.
@@ -22,10 +24,22 @@ D, SHEET = r2.D, r2.SHEET
 WIN = 150
 # item: (company, year, topic regex, requested-detail regex) -- topic/detail from the memo's --grep keywords
 ABSENT = {
-    92: ("SK하이닉스", 2023, r"HBM", r"단가|공급계약|고객사별"),
-    93: ("LG전자", 2022, r"냉장고", r"이익률"),
+    92: ("SK하이닉스", 2023, r"HBM", r"단가|가격|계약|고객"),
+    93: ("LG전자", 2022, r"냉장고", r"이익률|영업이익|손익|모델별"),
     95: ("기아", 2022, r"대리점", r"수수료"),
-    96: ("SK텔레콤", 2023, r"해지율", r"자치구|구별|연령"),
+    96: ("SK텔레콤", 2023, r"해지율", r"자치구|구별|연령|서울"),
+}
+# window hits read by hand on 12/3 (none is the requested per-customer / per-model / per-dealer / per-district value)
+REVIEWED = {
+    92: {"20240319000684_0030": "메모리 가격 동향 서술", "20240319000684_0049": "HBM3/HBM3E 기술 설명",
+         "20240319000684_0050": "HBM 용어 설명", "20240319000684_0065": "HBM3 매출 증가율·고객 수요 서술",
+         "20240319000684_0663": "경영진 분석의 시황·실적 서술"},
+}
+# gold chunks found on the server for items the team marked [ID매핑대기] (item 20 also per the 12/3 instruction)
+MAP = {
+    20: [("LG전자", 2022, "4. 재무제표", r"\|\s*매출액\s*\|\s*27,791,746", "LG전자 2022 별도 손익계산서 매출액 27,791,746백만원"),
+         ("현대자동차", 2022, "4. 재무제표", r"\|\s*매출액\s*\|\s*65,308,350", "현대자동차 2022 별도 손익계산서 매출액 65,308,350백만원")],
+    40: [("기아", 2024, "1. 임원 및 직원 등의 현황", r"33,203 \| 4 \| 2,544 \| 37 \| 35,747", "기아 2024 직원 현황표 합계 35,747명")],
 }
 KW90 = {"장애": r"장애", "재해복구": r"재해\s*복구", "이중화": r"이중화", "백업": r"백업", "비상": r"비상(?!장|근|무)"}
 REL90 = r"보안|모니터링|서버|안정성|ISMS|대규모 동시"
@@ -41,16 +55,17 @@ def absence(c, n):
                 near.append(cid)
                 break
     n_topic, n_detail = int(s.text.str.contains(topic).sum()), int(s.text.str.contains(detail).sum())
+    left = [g for g in near if g not in REVIEWED.get(n, {})]
+    seen = "; ".join(f"{g} {REVIEWED[n][g]}" for g in near if g not in left)
     memo = (f"[부재 확인 12/3] {co} {y} 사업보고서({', '.join(map(str, s.rcept_no.unique()))}) 전체 {len(s)}청크(표·주석·상세표 포함) 정규식 검색: "
             f"/{topic}/ {n_topic}청크, /{detail}/ {n_detail}청크, /{topic}/ 앞뒤 {WIN}자 안에 /{detail}/ {len(near)}청크"
-            + (f" ({', '.join(near)})" if near else "") + " → 요청한 세부값 없음, '확인할 수 없음'으로 확정.")
-    return near, memo
+            + (f" (직접 읽음: {seen})" if seen else "") + " → 요청한 세부값 없음, '확인할 수 없음'으로 확정.")
+    return left, memo
 
 
-def lg_sales_chunk(c):
-    s = c[(c.corp_name == "LG전자") & (c.fiscal_year == 2022) & c.section_path.str.endswith("4. 재무제표")
-          & c.text.str.contains(r"\|\s*매출액\s*\|\s*27,791,746")]
-    assert len(s) == 1, s.chunk_id.tolist()
+def find_chunk(c, co, y, sec, pat):
+    s = c[(c.corp_name == co) & (c.fiscal_year == y) & c.section_path.str.endswith(sec) & c.text.str.contains(pat)]
+    assert len(s) == 1, (co, y, pat, s.chunk_id.tolist())
     return s.chunk_id.iloc[0]
 
 
@@ -125,15 +140,17 @@ def main(paths):
     c = r2.corpus()
     by_id = {r["chunk_id"]: r for r in c.to_dict("records")}
     rows = list(csv.DictReader(open(SHEET, encoding="utf-8-sig")))
-    col = {k: next(x for x in rows[0] if x.startswith(k)) for k in ("질문", "수치 출처", "정답", "근거", "메모")}
+    col = {k: next(x for x in rows[0] if x.startswith(k)) for k in ("질문", "질문을", "수치 출처", "정답", "근거", "메모")}
     idx = {int(r["번호"]): r for r in rows}
     got, pending, bad_ids, merged, notes = {}, [], [], [], {}
     for p in paths:
         for x in r2.read_filled(p):
             n = int(float(x["번호"]))
-            assert idx[n][col["질문"]].strip() == x["질문"], f"{n}: 질문이 1단계 시트와 다름 ({p})"
+            old = idx[n][col["질문"]].strip()
+            if old != x["질문"]:  # team rewrote the question; the memo must carry 'old → new'
+                assert re.search(re.escape(old) + r"\s*→\s*" + re.escape(x["질문"]), x["메모"]), f"{n}: 질문 수정 기록 없음 ({p})"
+                x["edit"] = f"{old} → {x['질문']}"
             got[n] = x
-    sales = lg_sales_chunk(c)
     for n, x in sorted(got.items()):
         gold = r2.split(x["근거 ID"])
         if n == 90:
@@ -146,10 +163,12 @@ def main(paths):
             x["정답"], gold = "확인할 수 없음", []
             x["메모"] = (x["메모"] + " " if x["메모"] else "") + memo
             notes[n] = memo
-        if n == 20 and sales not in gold:
-            gold.append(sales)
-            x["메모"] = (x["메모"] + " " if x["메모"] else "") + f"[12/3] LG전자 2022 별도 손익계산서 매출액 27,791,746백만원 청크 {sales} 추가."
-            notes[n] = sales
+        for co, y, sec, pat, what in MAP.get(n, []):
+            g = find_chunk(c, co, y, sec, pat)
+            if g not in gold:
+                gold.append(g)
+                x["메모"] = (x["메모"] + " " if x["메모"] else "") + f"[12/3 ID 매핑] {what} 청크 {g} 추가."
+                notes.setdefault(n, []).append(g)
         bad_ids += [(n, g) for g in gold if g not in by_id]
         if "[재검색]" in x["메모"] or not x["정답"]:
             pending.append((n, "[재검색] 또는 빈 정답"))
@@ -161,6 +180,8 @@ def main(paths):
     for x in merged:
         r = idx[int(float(x["번호"]))]
         r[col["수치 출처"]], r[col["근거"]], r[col["정답"]] = x["수치 출처"], x["근거 ID"], x["정답"]
+        if x.get("edit"):
+            r[col["질문"]], r[col["질문을"]] = x["질문"], x["edit"]
         if x["메모"]:
             r[col["메모"]] = x["메모"]
     with open(SHEET, "w", encoding="utf-8-sig", newline="") as f:
@@ -169,7 +190,7 @@ def main(paths):
         w.writerows(rows)
     n90 = book90(c, by_id, {k: got.get(90, {}).get(k, "") for k in ("근거 ID", "정답", "메모")})
     empty = [int(r["번호"]) for r in rows if not r[col["정답"]].strip()]
-    print({"received": len(got), "merged": len(merged), "pending": pending, "item90_candidates": n90,
+    print({"received": len(got), "merged": len(merged), "question_edits": sorted(int(float(x["번호"])) for x in merged if x.get("edit")), "pending": pending, "item90_candidates": n90,
            "sheet_items_without_answer": empty})
     for n, m in notes.items():
         print(n, m)
