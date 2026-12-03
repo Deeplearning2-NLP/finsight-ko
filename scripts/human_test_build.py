@@ -41,7 +41,8 @@ def main():
              "gold_chunk_ids": [g for g in gold if g in ids], "answer_text": ans, "answer_value": val, "answer_alt": None,
              "num_group": {"6계정": "6계정 안", "확장": "계정 확장", "본문": "API 밖"}.get(r[col["수치 출처"]].strip()[:3].strip(), "미기재"),
              "in_6_accounts": r[col["수치 출처"]].strip().startswith("6계정"), "writer": r["작성자"],
-             "generated_by": f"human:{r['작성자']}", "origin": "human", "split": "human_test", "notes": r[col["메모"]],
+             "generated_by": f"human:{r['작성자']}", "origin": "human",
+             "authoring": "원문 확인 후 작성" if "[원문 확인 후 작성]" in r[col["메모"]] else "원문 보기 전 작성", "split": "human_test", "notes": r[col["메모"]],
              "review": {"status": "pending", "history": []}}
         if t in (1, 2, 3) and val is not None and gold and not any(f"{round(abs(val) / u):,}" in text[g] for g in gold if g in text for u in (1, 1e3, 1e6, 1e8)):
             problems.append({"번호": r["번호"], "warn": "정답 숫자가 근거 청크에서 바로 보이지 않음(단위·계산 확인)"})
@@ -58,6 +59,10 @@ def main():
     hdr = ["번호", "qid", "유형", "질문", "정답", "근거 청크 ID", "근거 청크 텍스트(최대 3개)", "질문 명확(Y/N)", "정답 하나(Y/N)",
            "근거 맞음(Y/N)", "판정(통과/수정/폐기)", "메모"]
     for rv in ("A", "B"):
+        fp = D / f"review_eval_{rv}.csv"
+        if fp.exists() and any(r.get("판정(통과/수정/폐기)", "").strip() for r in csv.DictReader(open(fp, encoding="utf-8-sig"))):
+            print(f"{fp.name}: 판정이 들어 있어 다시 쓰지 않음")
+            continue
         order = list(pick)
         random.Random(f"42-{rv}").shuffle(order)
         with open(D / f"review_eval_{rv}.csv", "w", encoding="utf-8-sig", newline="") as f:

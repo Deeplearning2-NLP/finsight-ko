@@ -44,6 +44,7 @@ def retrieval():
     env.gold = [set(x["gold_chunk_ids"]) for x in its]
     env.types = np.array([x["type"] for x in its])
     env.origin = np.array([x["writer"] for x in its])
+    env.authoring = np.array([x.get("authoring", "원문 보기 전 작성") for x in its])  # 90번 = 원문 확인 후 작성
     env.clusters = np.arange(len(its))
     final = json.loads((eval_v2.M / "selection_v2.json").read_text())["chosen"]
     v1 = dict(eval_v2.BASE)
@@ -58,7 +59,7 @@ def retrieval():
     res = {k: env.score(r) for k, r in R.items()}
     by = {}
     for k, r in R.items():
-        for g, arr in (("type", env.types), ("writer", env.origin)):
+        for g, arr in (("type", env.types), ("writer", env.origin), ("authoring", env.authoring)):
             for v in sorted(set(arr)):
                 ii = np.where(arr == v)[0]
                 by[f"{k} | {g}={v}"] = metrics([r[i] for i in ii], [env.gold[i] for i in ii]) | {"n": len(ii)}
