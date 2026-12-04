@@ -17,8 +17,10 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 sys.path.insert(0, str(ROOT / "src"))
-OUT = ROOT / "outputs/midterm/human_test"
-DATA = ROOT / "data/eval/human_test.jsonl"
+import os
+# FINSIGHT_HT_DATA / FINSIGHT_HT_OUT: dry-run on own dev items (scripts/human_test_run.sh --dryrun); default = locked test
+OUT = Path(os.environ.get("FINSIGHT_HT_OUT", ROOT / "outputs/midterm/human_test"))
+DATA = Path(os.environ.get("FINSIGHT_HT_DATA", ROOT / "data/eval/human_test_v1.jsonl"))
 
 
 def lock(stage, force):
@@ -144,8 +146,9 @@ def numeric_grade():
     raw = [json.loads(l) for l in open(OUT / "numeric_raw.jsonl", encoding="utf-8")]
     out = {}
     num = [r for r in raw if its[r["qid"]]["type"] != 5 and its[r["qid"]]["answer_value"] is not None]
-    for grp in ("6계정 안", "계정 확장", "API 밖", "미기재", "전체"):
-        rows = [r for r in num if grp == "전체" or its[r["qid"]].get("num_group") == grp]
+    for grp in ("6계정 안", "계정 확장", "API 밖", "미기재", "전체", "원문 확인 후 작성"):
+        rows = [r for r in num if grp == "전체" or its[r["qid"]].get("num_group") == grp
+                or (grp == "원문 확인 후 작성" and its[r["qid"]].get("authoring") == grp)]
         if not rows:
             continue
         x = lambda r: its[r["qid"]]  # noqa: E731

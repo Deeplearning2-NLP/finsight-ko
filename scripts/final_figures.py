@@ -4,6 +4,7 @@ baseline grey, one accent colour (Okabe-Ito), values and 95% intervals written o
 Usage: python scripts/final_figures.py -> docs/final/fig_*.png|pdf, docs/final/fig_numbers.json
 """
 import json
+import os
 import sys
 from pathlib import Path
 
@@ -13,7 +14,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 sys.path.insert(0, str(ROOT / "src"))
 M = ROOT / "outputs/midterm"
-OUT = ROOT / "docs/final"
+OUT = Path(os.environ.get("FINSIGHT_FIG_OUT", ROOT / "docs/final"))  # dry-run: outputs/dryrun/figures
 OUT.mkdir(parents=True, exist_ok=True)
 
 import koreanize_matplotlib  # noqa: E402,F401
@@ -50,7 +51,7 @@ def fig_gain():
             ("공개 벤치마크 FinDartBench test\n(1,947문항) · RRF + 필터", get_f["RRF+filter"]["diff"], get_f["RRF+filter"]["cluster_bootstrap"]["ci95"]),
             ("LLM 생성 자체 평가셋 test\n(134문항) · dense", get_v["dense"]["diff"], get_v["dense"]["bootstrap"]["ci95"]),
             ("LLM 생성 자체 평가셋 test\n(134문항) · RRF + 필터", get_v["RRF+filter"]["diff"], get_v["RRF+filter"]["bootstrap"]["ci95"])]
-    ht = M / "human_test/retrieval.json"
+    ht = Path(os.environ.get("FINSIGHT_HT_OUT", M / "human_test")) / "retrieval.json"
     if ht.exists():
         p = next(e for e in json.load(open(ht))["paired"] if e["a"] == "공개 KURE + RRF + 필터" and e["b"] == "미세조정 KURE + RRF + 필터")
         rows.append((f"사람 작성 새 test · RRF + 필터", p["R@5"]["diff"], p["R@5"]["ci95"]))

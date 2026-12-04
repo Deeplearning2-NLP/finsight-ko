@@ -1,5 +1,38 @@
 # 사람 작성 새 test 프로토콜 (G4, 2026-12-01 고정 — 문항을 보기 전에 정함)
 
+<!-- LOCK BEGIN -->
+## 잠금 (2026-12-04, dry-run 통과 후)
+- 아래 파일·체크포인트의 sha256을 `docs/human_test_lock.sha256`에 기록했다. `scripts/human_test_run.sh`는 맨 먼저 `scripts/human_test_lock.py verify`를 돌리고, **하나라도 다르면 실행을 멈춘다.**
+- 이 프로토콜 파일의 해시는 이 "잠금" 절(LOCK 표시 사이)을 뺀 본문으로 계산한다.
+- 문항: `data/eval/human_test_v1.jsonl` 100문항(유형 1/2/3/4/5 = 20/25/25/20/10, `num_group` 6계정 안 34 / 계정 확장 32 / API 밖 4 / 비수치 30, `authoring` 원문 확인 후 작성 1).
+- 디렉터리 해시는 "상대 경로  sha256" 줄들의 sha256이다. HF 모델은 `refs/main`이 가리키는 스냅샷이다(`HF_HOME=/mnt/urp_jwl_shared/bk/hf_cache`).
+- dry-run(자체 dev 70문항, `outputs/dryrun/`): 2026-12-04 19:29:38 → 19:33:54 (4분 16초), GPU 1장, 모든 단계 통과.
+- 잠금 커밋 해시는 `docs/final/results.md`와 `docs/decisions.md`에 적는다(이 파일에 적으면 해시가 바뀐다).
+
+| 파일 · 체크포인트 | sha256 |
+|---|---|
+| `data/eval/human_test_v1.jsonl` | `440687af391850d0fd7500e616fcf5c3c326d4e7c56828d472e0747077c7186a` |
+| `docs/human_test_protocol.md` | `64001e0a08f1587c50142f0611adca790a8dc3a5f0abc611c1c090f5047ceb3a` |
+| `scripts/human_test_eval.py` | `f4387431219f9dc9fd9a9ea0d9c736539965821890d435f0a28e4fe5c7b54b0a` |
+| `scripts/human_test_run.sh` | `5461675fa1b5f71badb0b9295a5e35428b3aa67e354d375388f79e0e5b60820e` |
+| `scripts/human_test_report.py` | `fde0a832971a86ee5ee24571f8baeaa9d13101ccd318e591284d8ceaba47b4c3` |
+| `scripts/human_test_lock.py` | `02a4bf342dceb01bde7db767bb627d0daf0184552f3bc3066b7803b515b8d189` |
+| `scripts/numeric_qa.py` | `72fab30fcdd7e7abcba21f8b6f0a865baeb15990d33ad8a18e5b428d42224956` |
+| `scripts/numeric_qa_v2.py` | `b732d53cbd75cf6c69ca197e09e74e020dba44753f8cdd0df398d4d9cf789f13` |
+| `scripts/eval_v2.py` | `d739143c41c671ffbbc274729a48640b8bfafad7c300236a01e9d807a2c56772` |
+| `data/processed/corpus_a.jsonl` | `57c51b732510a814c9aee4ca8c5e31d2be1b7ad60ff2b6f649ccde1465ad10c1` |
+| `data/processed/corpus_a_unitfix_AB.jsonl` | `1a6ce219a33687a4d595739a218d0d610e2f1551cf3e752d4b1f0eb6500018b8` |
+| `data/processed/financials_a.csv` | `c6b5b86d3b7b5db646124b81588c385825d661b6f4974c72bc8b705fa986679c` |
+| `outputs/midterm/selection_v2.json` | `3efc87e957c4242b23f015f467e85e4e574cfee7378e492532202356c0aca57d` |
+| `미세조정 KURE (M3 hard, seed 42) :: outputs/midterm/kure-m-hard` | `d26bd897c65728d290045c9ca40a598b7fa8403dd33167a5ea2ada904024d30f` |
+| `KLUE-RoBERTa 재정렬기 :: outputs/midterm/reranker-klue` | `312078ee5530be0b796582942f6bb1ae443bb416e037ed390ee0ed5b803fd60f` |
+| `bge 재정렬기 미세조정 :: outputs/midterm/reranker-bge` | `461f4fea39dc7a22a1f2bd190b4287c789b5422da7d8516fac25ed6d941e11c7` |
+| `M3 hard 코퍼스 임베딩 :: outputs/midterm/emb_m_hard.npy` | `0cf1b827494f690825fbac0c11c7ff2cc166c1f0ccba67ee8a7a574b003694a5` |
+| `공개 KURE 코퍼스 임베딩 :: outputs/proposal/emb_kure_base.npy` | `7a0204fff7686b9b16b2facf74fb28ae696918a55bb5636a69323f3fdc5f512a` |
+| `공개 KURE (nlpai-lab/KURE-v1) :: models--nlpai-lab--KURE-v1/snapshots/713cb98d202144a8b153da9fe023a4304a7fd097` | `4ea93add75a5ea4e1621aaa1c88ff93a10556e6130aff3e8da18fc7a63ea8dd1` |
+| `EXAONE-3.5-7.8B-Instruct :: models--LGAI-EXAONE--EXAONE-3.5-7.8B-Instruct/snapshots/553ea250b9a5317231459279d5847d6cf955b9aa` | `d1909d50f53ee83a014f258308085a856e8a4e44d1525fc63db36808358d5f19` |
+<!-- LOCK END -->
+
 교수님 피드백 1순위: "사람이 원문을 보지 않고 쓴 새 test를 핵심 결과로". 이 문서는 그 test에서 **무엇을, 어떻게, 몇 번** 돌릴지를 문항이 모이기 전에 정해 둔다. 바꾸려면 문항을 돌리기 전에 이 파일과 `docs/decisions.md`에 이유를 적는다.
 
 ## 1. 문항 작성 (팀)
