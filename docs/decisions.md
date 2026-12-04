@@ -2,6 +2,13 @@
 
 새 결정은 위에 추가한다. 형식: 날짜 — 결정 — 이유.
 
+## 2026-12-04 사람 test 잠금 (커밋 `bc54742`)
+- dry-run(자체 dev 70문항, `scripts/human_test_run.sh --dryrun`, 출력은 `outputs/dryrun/`만)에서 검색·재정렬기·수치 3조건·보조 조건(단위 수정 근거)·RAG 점검 3종·결과표·그림 1이 모두 돌았다. 19:29:38 → 19:33:54, GPU 1장, `HF_HOME=/mnt/urp_jwl_shared/bk/hf_cache`.
+- dry-run 뒤 수치 묶음 표시 이름만 고쳤다("API 밖" → "본문 (API 밖)", 집계는 같음).
+- 잠금 대상: `data/eval/human_test_v1.jsonl`(100문항, `authoring`·`num_group` 포함), 프로토콜(잠금 절 제외), 평가·실행·보고·잠금 스크립트, 코퍼스 2종, 재무 CSV, `selection_v2.json`, 체크포인트·임베딩·HF 모델 7개 = sha256 20개(`docs/human_test_lock.sha256`, 프로토콜 맨 위 "잠금" 절).
+- 계획은 12/5였으나 dry-run이 12/4에 통과해 하루 앞당겼다. 실행은 계획대로 12/6 한 번.
+- 잠금 후 위 파일을 고치면 `human_test_run.sh`의 첫 단계(`human_test_lock.py verify`)가 멈춘다(보고 스크립트 1줄 추가, 프로토콜 공백 1자로 시험해 둘 다 중단 확인 후 원복).
+
 ## 2026-12-03 사람 test 보조 조건 "검색 RAG (단위 수정 근거)" (12/3 잠금 전 추가)
 - 결정: 주 비교(검색 전체, 수치 세 조건)는 `corpus_a.jsonl` 그대로 둔다. 보조 조건으로, 같은 top-5 청크를 `corpus_a_unitfix_AB.jsonl` 본문으로 바꿔 LLM에 넣는 RAG를 하나 더한다. 검색 순위는 그대로다. 사람 test에서만 1회 돌리고 보조 결과로만 보고한다.
 - 이유: 교차 검수에서 단위 오표기를 발견했다. `corpus_a.jsonl`의 이어지는 표 청크 1,016개에 "(단위: 원)"이 잘못 붙어 있다. 주 비교는 다른 평가셋과 조건을 맞춘다.
