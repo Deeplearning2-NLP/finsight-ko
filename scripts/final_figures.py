@@ -54,7 +54,8 @@ def fig_gain():
     ht = Path(os.environ.get("FINSIGHT_HT_OUT", M / "human_test")) / "retrieval.json"
     if ht.exists():
         p = next(e for e in json.load(open(ht))["paired"] if e["a"] == "공개 KURE + RRF + 필터" and e["b"] == "미세조정 KURE + RRF + 필터")
-        rows.append((f"사람 작성 새 test · RRF + 필터", p["R@5"]["diff"], p["R@5"]["ci95"]))
+        nh = json.load(open(ht))["n_items_with_gold"]
+        rows.append((f"사람 작성 새 test\n({nh}문항) · RRF + 필터", p["R@5"]["diff"], p["R@5"]["ci95"]))
     NUM["gain_R5"] = [{"label": r[0].replace("\n", " "), "diff": r[1], "ci95": r[2]} for r in rows]
     fig, ax = plt.subplots(figsize=(16 * CM, 6.2 * CM))
     y = np.arange(len(rows))[::-1]
@@ -97,7 +98,7 @@ def fig_subgroup():
     ax.axvline(0, color="black", lw=0.8, ls="--")
     ax.set_yticks(y)
     ax.set_yticklabels([f"{r[0]} ({r[2]:,})" for r in rows])
-    ax.set_xlabel("미세조정 - 공개, R@5 (%p), dense")
+    ax.set_xlabel("미세조정 - 공개, R@5 (%p), dense\nFinDartBench test 1,947문항")
     ax.set_title(f"차이의 차이  연도 {pct(a['year']['diff_in_diff']):+.1f} [{pct(a['year']['ci95'][0]):+.1f}, {pct(a['year']['ci95'][1]):+.1f}]\n"
                  f"회사 {pct(a['company']['diff_in_diff']):+.1f} [{pct(a['company']['ci95'][0]):+.1f}, {pct(a['company']['ci95'][1]):+.1f}]", fontsize=8)
     save(fig, "fig_subgroup")
@@ -123,6 +124,7 @@ def fig_numeric():
     ax.set_ylim(0, 105)
     ax.set_ylabel("수치 정답률 (%)")
     ax.legend(frameon=False, fontsize=8, loc="upper left")
+    ax.set_title(f"LLM 생성 자체 평가셋 test 수치 {n}문항", fontsize=9)
     save(fig, "fig_numeric")
 
 
@@ -141,7 +143,7 @@ def fig_reranker():
     ax.set_yticks(y)
     ax.set_yticklabels([a for a, _, _ in rows])
     ax.set_xlim(0, 100)
-    ax.set_xlabel("R@5 (%)")
+    ax.set_xlabel("R@5 (%)  ·  LLM 생성 자체 평가셋 test 134문항\n검색: 미세조정 KURE + RRF + 필터")
     save(fig, "fig_reranker")
 
 
@@ -167,11 +169,48 @@ def fig_g3():
     save(fig, "fig_g3_filter")
 
 
+def fig_other_company():
+    """Share of questions whose top-1 chunk is from another company, public vs fine-tuned KURE, without / with the
+    company-year filter. Stored rankings only (three_set_pairs.json) + the human test analysis rankings if present."""
+    st = json.load(open(M / "three_set_pairs.json"))
+    sets = [(f"FinDartBench\ntest {st['fdb']['n']:,}문항", st["fdb"]["other_company_top1"]),
+            (f"LLM 생성 자체\ntest {st['own']['n']}문항", st["own"]["other_company_top1"])]
+    hs = Path(os.environ.get("FINSIGHT_HT_OUT", M / "human_test")) / "summary_3a.json"
+    if hs.exists():
+        oc = json.load(open(hs))["other_company_top1"]
+        nh = json.load(open(hs.parent / "retrieval.json"))["n_items_with_gold"]
+        sets.insert(0, (f"사람 작성\n새 test {nh}문항", {"공개 KURE (dense)": oc["공개 KURE (dense, 필터 없음)"],
+                                                     "미세조정 KURE (dense)": oc["미세조정 KURE (dense, 필터 없음)"],
+                                                     "공개 KURE + RRF + 필터": oc["공개 KURE + RRF + 필터"],
+                                                     "미세조정 KURE + RRF + 필터": oc["미세조정 KURE + RRF + 필터"]}))
+    NUM["other_company_top1"] = {lab.replace("\n", " "): v for lab, v in sets}
+    fig, axes = plt.subplots(1, 2, figsize=(16 * CM, 6.4 * CM), sharey=True)
+    x = np.arange(len(sets))
+    w = 0.38
+    for ax, (title, pub, ft) in zip(axes, (("필터 없음 (dense)", "공개 KURE (dense)", "미세조정 KURE (dense)"),
+                                           ("회사·연도 필터 적용 (RRF + 필터)", "공개 KURE + RRF + 필터", "미세조정 KURE + RRF + 필터"))):
+        a = [pct(v[pub]) for _, v in sets]
+        b = [pct(v[ft]) for _, v in sets]
+        ba = ax.bar(x - w / 2, a, w, color=GREY, label="공개 KURE")
+        bb = ax.bar(x + w / 2, b, w, color=BLUE, label="미세조정 KURE")
+        for bars, vals in ((ba, a), (bb, b)):
+            for r, v in zip(bars, vals):
+                ax.text(r.get_x() + r.get_width() / 2, v + 0.8, f"{v:.1f}", ha="center", fontsize=8)
+        ax.set_xticks(x)
+        ax.set_xticklabels([lab for lab, _ in sets], fontsize=7.5)
+        ax.set_title(title, fontsize=9)
+    axes[0].set_ylabel("1위 청크가 다른 회사인 질문 (%)")
+    axes[0].set_ylim(0, max(45, max(pct(v[k]) for _, v in sets for k in v) + 8))
+    axes[1].legend(frameon=False, fontsize=8, loc="upper right")
+    save(fig, "fig_other_company")
+
+
 if __name__ == "__main__":
     fig_gain()
     fig_subgroup()
     fig_numeric()
     fig_reranker()
     fig_g3()
+    fig_other_company()
     (OUT / "fig_numbers.json").write_text(json.dumps(NUM, ensure_ascii=False, indent=1, default=str))
     print("figures:", sorted(p.name for p in OUT.glob("fig_*.png")))
