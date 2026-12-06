@@ -53,6 +53,15 @@ def lock(stage):
 
 
 def load_key():
+    """Parsed from the xlsx in the project venv; the vLLM venv (no openpyxl) reads the JSON copy written by `key`,
+    checked against the xlsx sha256."""
+    sha = hashlib.sha256(KEY.read_bytes()).hexdigest()
+    try:
+        import openpyxl  # noqa: F401
+    except ImportError:
+        j = json.loads((OUT / "numeric_key_parsed.json").read_text())
+        assert j["sha256"] == sha, "numeric_key_parsed.json is stale"
+        return j["key"]
     import pandas as pd
     d = pd.read_excel(KEY, sheet_name="채점 키", dtype=str).fillna("")
     cols = {c.split("(")[0].strip(): c for c in d.columns}
@@ -65,6 +74,11 @@ def load_key():
         key[r["qid"]] = {"group": r[cols["수치 묶음"]].strip(), "mode": mode, "values": vals,
                          "company": r[cols["비교형 정답 회사"]].strip()}
     return key
+
+
+def write_key():
+    (OUT / "numeric_key_parsed.json").write_text(json.dumps({"sha256": hashlib.sha256(KEY.read_bytes()).hexdigest(), "key": load_key()},
+                                                            ensure_ascii=False, indent=1))
 
 
 def close(p, k, qid):
@@ -234,6 +248,6 @@ def grade():
 
 if __name__ == "__main__":
     stage = sys.argv[1]
-    if "--check" not in sys.argv:
+    if stage != "key":
         lock(stage)
-    {"wrongdoc_gen": wrongdoc_gen, "grade": grade, "key": lambda: print(json.dumps(load_key(), ensure_ascii=False)[:600])}[stage]()
+    {"wrongdoc_gen": wrongdoc_gen, "grade": grade, "key": write_key}[stage]()
