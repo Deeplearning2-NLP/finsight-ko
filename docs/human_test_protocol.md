@@ -1,22 +1,25 @@
 # 사람 작성 새 test 프로토콜 (G4, 2026-12-01 고정 — 문항을 보기 전에 정함)
 
 <!-- LOCK BEGIN -->
-## 잠금 (2026-12-04, dry-run 통과 후)
+## 잠금 (2차: 2026-12-06 실행 전 재잠금, 근거: 교수님 12/4 점검 피드백 → 3a절)
 - 아래 파일·체크포인트의 sha256을 `docs/human_test_lock.sha256`에 기록했다. `scripts/human_test_run.sh`는 맨 먼저 `scripts/human_test_lock.py verify`를 돌리고, **하나라도 다르면 실행을 멈춘다.**
-- 이 프로토콜 파일의 해시는 이 "잠금" 절(LOCK 표시 사이)을 뺀 본문으로 계산한다.
-- 문항: `data/eval/human_test_v1.jsonl` 100문항(유형 1/2/3/4/5 = 20/25/25/20/10, `num_group` 6계정 안 34 / 계정 확장 32 / API 밖 4 / 비수치 30, `authoring` 원문 확인 후 작성 1).
-- 디렉터리 해시는 "상대 경로  sha256" 줄들의 sha256이다. HF 모델은 `refs/main`이 가리키는 스냅샷이다(`HF_HOME=/mnt/urp_jwl_shared/bk/hf_cache`).
-- dry-run(자체 dev 70문항, `outputs/dryrun/`): 2026-12-04 19:29:38 → 19:33:54 (4분 16초), GPU 1장, 모든 단계 통과.
+- 이 프로토콜 파일의 해시는 이 "잠금" 절(LOCK 표시 사이)을 뺀 본문으로 계산한다. 디렉터리 해시는 "상대 경로  sha256" 줄들의 sha256, HF 모델은 `refs/main`이 가리키는 스냅샷이다(`HF_HOME=/mnt/urp_jwl_shared/bk/hf_cache`).
+- 문항: `data/eval/human_test_v1.jsonl` 100문항. **해시가 1차 잠금과 같음을 assert로 확인했다**(`440687af…186a`).
+- **1차 잠금 `bc54742`(12/4) 대비 바뀐 것:**
+  - 바뀐 파일: `docs/human_test_protocol.md`, `scripts/human_test_eval.py`, `scripts/human_test_report.py`, `scripts/human_test_lock.py`
+  - 새로 잠근 것: `scripts/three_set_pairs.py`, `outputs/midterm/three_set_pairs.json`, `scripts/eval_corpus_a_diagnostics.py`, `bge 재정렬기 학습 없음 (BAAI/bge-reranker-v2-m3) :: models--BAAI--bge-reranker-v2-m3/snapshots/953dc6f6f85a1b2dbfca4c34a2796e7dde08d41e`
+  - 빠진 것: 없음
+- dry-run(자체 dev 70문항, `outputs/dryrun/`): 1차 12/4 19:29:38 → 19:33:54, 2차(바뀐 스크립트) 12/6 14:14:50 → 14:20:05, 모두 통과.
 - 잠금 커밋 해시는 `docs/final/results.md`와 `docs/decisions.md`에 적는다(이 파일에 적으면 해시가 바뀐다).
 
 | 파일 · 체크포인트 | sha256 |
 |---|---|
 | `data/eval/human_test_v1.jsonl` | `440687af391850d0fd7500e616fcf5c3c326d4e7c56828d472e0747077c7186a` |
-| `docs/human_test_protocol.md` | `64001e0a08f1587c50142f0611adca790a8dc3a5f0abc611c1c090f5047ceb3a` |
-| `scripts/human_test_eval.py` | `f4387431219f9dc9fd9a9ea0d9c736539965821890d435f0a28e4fe5c7b54b0a` |
+| `docs/human_test_protocol.md` | `60230573c11ee01d06be70707d8caab8b17e2a080fd047ff9dff68a6408c11ec` |
+| `scripts/human_test_eval.py` | `bcee483b81fd43ee3592c543e7334de011cd221f13e858d999ac055e48617912` |
 | `scripts/human_test_run.sh` | `5461675fa1b5f71badb0b9295a5e35428b3aa67e354d375388f79e0e5b60820e` |
-| `scripts/human_test_report.py` | `fde0a832971a86ee5ee24571f8baeaa9d13101ccd318e591284d8ceaba47b4c3` |
-| `scripts/human_test_lock.py` | `02a4bf342dceb01bde7db767bb627d0daf0184552f3bc3066b7803b515b8d189` |
+| `scripts/human_test_report.py` | `9791a07769d86efe5f3c8aeddcc239e685332c52433d8808c71d516fcd6bf140` |
+| `scripts/human_test_lock.py` | `d46a40b5aa3d9bae4029802daf07534da7575b31812aa7eaf064cb4f9c959af1` |
 | `scripts/numeric_qa.py` | `72fab30fcdd7e7abcba21f8b6f0a865baeb15990d33ad8a18e5b428d42224956` |
 | `scripts/numeric_qa_v2.py` | `b732d53cbd75cf6c69ca197e09e74e020dba44753f8cdd0df398d4d9cf789f13` |
 | `scripts/eval_v2.py` | `d739143c41c671ffbbc274729a48640b8bfafad7c300236a01e9d807a2c56772` |
@@ -24,6 +27,9 @@
 | `data/processed/corpus_a_unitfix_AB.jsonl` | `1a6ce219a33687a4d595739a218d0d610e2f1551cf3e752d4b1f0eb6500018b8` |
 | `data/processed/financials_a.csv` | `c6b5b86d3b7b5db646124b81588c385825d661b6f4974c72bc8b705fa986679c` |
 | `outputs/midterm/selection_v2.json` | `3efc87e957c4242b23f015f467e85e4e574cfee7378e492532202356c0aca57d` |
+| `scripts/three_set_pairs.py` | `bfb744b2a7b77f28089dcc0e35d83a14beb92b67230984ccfddb60f27b6fc41a` |
+| `outputs/midterm/three_set_pairs.json` | `e2f2d46b8b4df8b98fc9afa73ac3206a529dd3daee5bc7c4d895fb0e34dd2fe8` |
+| `scripts/eval_corpus_a_diagnostics.py` | `ef53a137c8cde0e3067a7bc34c9075407a29aae013bf908cda133f1c12671cc9` |
 | `미세조정 KURE (M3 hard, seed 42) :: outputs/midterm/kure-m-hard` | `d26bd897c65728d290045c9ca40a598b7fa8403dd33167a5ea2ada904024d30f` |
 | `KLUE-RoBERTa 재정렬기 :: outputs/midterm/reranker-klue` | `312078ee5530be0b796582942f6bb1ae443bb416e037ed390ee0ed5b803fd60f` |
 | `bge 재정렬기 미세조정 :: outputs/midterm/reranker-bge` | `461f4fea39dc7a22a1f2bd190b4287c789b5422da7d8516fac25ed6d941e11c7` |
@@ -31,6 +37,7 @@
 | `공개 KURE 코퍼스 임베딩 :: outputs/proposal/emb_kure_base.npy` | `7a0204fff7686b9b16b2facf74fb28ae696918a55bb5636a69323f3fdc5f512a` |
 | `공개 KURE (nlpai-lab/KURE-v1) :: models--nlpai-lab--KURE-v1/snapshots/713cb98d202144a8b153da9fe023a4304a7fd097` | `4ea93add75a5ea4e1621aaa1c88ff93a10556e6130aff3e8da18fc7a63ea8dd1` |
 | `EXAONE-3.5-7.8B-Instruct :: models--LGAI-EXAONE--EXAONE-3.5-7.8B-Instruct/snapshots/553ea250b9a5317231459279d5847d6cf955b9aa` | `d1909d50f53ee83a014f258308085a856e8a4e44d1525fc63db36808358d5f19` |
+| `bge 재정렬기 학습 없음 (BAAI/bge-reranker-v2-m3) :: models--BAAI--bge-reranker-v2-m3/snapshots/953dc6f6f85a1b2dbfca4c34a2796e7dde08d41e` | `743c0b8c3e3e11a72dfa1a6ccea66a67fb5de432acdec7da9f0e8ca604002f46` |
 <!-- LOCK END -->
 
 교수님 피드백 1순위: "사람이 원문을 보지 않고 쓴 새 test를 핵심 결과로". 이 문서는 그 test에서 **무엇을, 어떻게, 몇 번** 돌릴지를 문항이 모이기 전에 정해 둔다. 바꾸려면 문항을 돌리기 전에 이 파일과 `docs/decisions.md`에 이유를 적는다.
@@ -58,7 +65,8 @@
 | Kiwi BM25 | 형태소 BM25 단독 | 단순 기준선 |
 | 공개 KURE + RRF + 필터 | 공개 임베딩, 규칙 같음 | **주 비교의 기준** |
 | 미세조정 KURE + RRF + 필터 | M3 hard, seed 42 (중간 보고서의 모델) | **주 비교 (RQ1)** |
-| + KLUE-RoBERTa 재정렬기 | 직접 학습한 재정렬기(plan B) | 학습 재정렬기의 기여 |
+| + bge 재정렬기 (학습 없음) | BAAI/bge-reranker-v2-m3, 학습 없음. 같은 검색 후보(상위 20), 같은 입력 길이(512) | 직접 학습의 이득을 같은 구조의 학습 없는 모델과 비교 (12/6 실행 전 추가, 3a) |
+| + KLUE-RoBERTa 재정렬기 | 직접 학습한 재정렬기 | 학습 재정렬기의 기여 |
 | + bge 재정렬기 미세조정 | 중간 최종 시스템 | |
 | v2 최종 | 분해·연도 규칙·후보 40 | 탐색적 개선이 새 문항에서도 유지되는가 |
 | 공개 KURE + v2 규칙 + 같은 재정렬기 | v2 조건의 공개 모델 | v2 조건에서의 학습 효과 |
@@ -69,9 +77,26 @@
 - **결론 쓰는 법 (CI가 넓을 때):**
   - 효과 크기와 CI를 함께 적는다. "CI 하한이 0을 넘으면 유의"라고만 쓰지 않는다.
   - CI가 0을 포함하면 "이 문항 수(n)로는 이득을 확인하지 못했다(점추정 +x%p, CI [a, b])"라고 쓴다.
-  - 그 경우 대표 모델은 plan B(직접 학습한 재정렬기)로 정리한다. 이미 세 평가셋에서 재정렬기 이득은 유의했다.
+  - ~~그 경우 대표 모델은 plan B(직접 학습한 재정렬기)로 정리한다.~~ (12/6 실행 전 삭제: 대표 모델을 따로 고르지 않는다, 3a)
 - **수치 검증 (RQ2):** 수치 문항에서 LLM 단독 / RAG / RAG + OpenDART를 돌린다(EXAONE-3.5-7.8B, greedy, 중간과 같은 프롬프트). 6계정 안·밖을 **나눠서** 보고한다. 6계정 밖 문항은 OpenDART 조회기가 "조회 불가"로 판단하면 RAG 답을 쓴다(중간과 같은 규칙).
 - 미세조정 모델 후보는 중간 보고서의 M3 hard다. 13주차 G3(필터 후 재학습)가 dev에서 채택되더라도 그 모델은 **보조 행**으로만 넣고, 주 비교는 위 표대로 한다.
+
+## 3a. 세 평가셋 결론 규칙 (2026-12-06 실행 전 변경, 근거: 교수님 12/4 점검 피드백)
+사람 test 결과를 보기 전에 정했다. 3절의 셀 단위 규칙(CI 하한 > 0이면 "개선", 아니면 "효과 크기 x%p, CI [a, b]로 판단 유보")은 그대로 두고, 그 위에 다음 규칙을 더한다.
+- **비교 단위:** 세 평가셋(사람 작성 새 test / LLM 생성 자체 평가셋 test 134 / FinDartBench test 1,947)의 R@5 짝지은 차이와 95% CI.
+  - 임베딩: 미세조정 KURE + RRF + 필터 − 공개 KURE + RRF + 필터.
+  - 재정렬기: 학습한 재정렬기(KLUE-RoBERTa, bge 미세조정) − 재정렬 없음(미세조정 KURE + RRF + 필터), 그리고 − bge 재정렬기 (학습 없음). 네 비교 모두 같은 규칙을 쓴다.
+  - 자체 test·FinDartBench 값은 첫 사용 때 저장한 순위에서 다시 계산한다(`scripts/three_set_pairs.py`, 모델 재실행 없음). 부트스트랩 1,000회(seed 42): 사람 test·자체 test는 문항, FinDartBench는 근거 문맥 68개 단위.
+- **규칙:**
+  - 세 평가셋에서 방향이 모두 (+)이고 하나 이상에서 CI 하한 > 0 → **"일관된 개선"**.
+  - 방향은 모두 (+)인데 세 CI가 모두 0을 포함 → **"개선 경향 (확인하지 못함)"**.
+  - 평가셋마다 방향이 다름 → 결론을 내지 않고 질문 유형(연도 유무·회사 유무)으로 분해해서 설명한다. 차이가 정확히 0이거나 세 평가셋 모두 (−)인 경우도 "모두 (+)"가 아니므로 이 경우와 같이 다룬다.
+- **보고 순서는 실제 연구 순서:** KURE 미세조정 → 결과 → 추가로 시도한 재정렬기 → 결과. **대표 모델을 따로 고르지 않는다.**
+- **사람 test 문항은 결과와 상관없이 하나도 빼지 않는다.**
+- **사전 계산 (교수님 언급):** 100문항 짝 비교에서 결과가 갈리는 문항 비율이 10–30%이면 95% CI 폭은 약 ±6–11%p다(차이가 작을 때 ±1.96·√(갈리는 비율/n), n = 100이면 ±6.2 / ±10.7%p; 검색 평가는 근거가 있는 90문항이라 ±6.5 / ±11.3%p). 그보다 작은 차이는 이 문항 수로 확인할 수 없다.
+- **재정렬기 비교에 "bge 재정렬기 (학습 없음)"을 더한 이유:** FinDartBench test에서 학습 없는 bge가 0.759, KLUE-RoBERTa가 0.743이었다. 직접 학습의 이득은 같은 구조의 학습 없는 모델과 비교해야 결론을 낼 수 있다.
+- **분석용 순위 (비교 대상 아님, 결론 없음):** 공개 KURE / 미세조정 KURE dense(필터 없음) 순위를 같이 저장해, 1위 청크가 다른 회사인 비율을 FinDartBench(17.2% → 25.2%, 필터 적용 14.8% → 15.2%)와 같은 방식으로 다시 계산한다.
+- 이 변경으로 다시 잠갔다(맨 위 "잠금" 절, 이전 잠금 `bc54742`와 바뀐 파일 목록 포함). 문항 파일은 바뀌지 않았다.
 
 ## 3.1 실행 (한 줄)
 시트를 다 채우면 서버에서 아래를 실행한다. tmux 안에서 돌므로 VPN이 끊겨도 계속 진행된다.

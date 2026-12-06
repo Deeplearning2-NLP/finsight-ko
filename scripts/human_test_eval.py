@@ -52,6 +52,7 @@ def retrieval():
     v1 = dict(eval_v2.BASE)
     cfg = {"공개 KURE + RRF + 필터": dict(v1, emb="public", rr="none"),
            "미세조정 KURE + RRF + 필터": dict(v1, rr="none"),
+           "+ bge 재정렬기 (학습 없음)": dict(v1, rr="bge-zero"),  # 12/6 before the run (professor 12/4): same candidates / length
            "+ KLUE-RoBERTa 재정렬기": dict(v1, rr="klue-ft"),
            "+ bge 재정렬기 미세조정": dict(v1),
            "v2 최종": final,
@@ -67,6 +68,8 @@ def retrieval():
                 by[f"{k} | {g}={v}"] = metrics([r[i] for i in ii], [env.gold[i] for i in ii]) | {"n": len(ii)}
     paired = []
     for a, b in (("공개 KURE + RRF + 필터", "미세조정 KURE + RRF + 필터"), ("미세조정 KURE + RRF + 필터", "+ KLUE-RoBERTa 재정렬기"),
+                 ("미세조정 KURE + RRF + 필터", "+ bge 재정렬기 미세조정"), ("+ bge 재정렬기 (학습 없음)", "+ KLUE-RoBERTa 재정렬기"),
+                 ("+ bge 재정렬기 (학습 없음)", "+ bge 재정렬기 미세조정"), ("미세조정 KURE + RRF + 필터", "+ bge 재정렬기 (학습 없음)"),
                  ("공개 KURE + RRF + 필터", "+ bge 재정렬기 미세조정"), ("공개 KURE + v2 규칙 + 같은 재정렬기", "v2 최종"), ("Kiwi BM25", "미세조정 KURE + RRF + 필터")):
         e = {"a": a, "b": b}
         for k in (1, 5):
@@ -76,6 +79,11 @@ def retrieval():
         d = rr(R[b], env.gold) - rr(R[a], env.gold)
         e["MRR@10"] = {"diff": float(d.mean()), "ci95": cluster_bootstrap(d, env.clusters)["ci95"]}
         paired.append(e)
+    # analysis only (not a compared system, no conclusion): dense without filter, for the top-1 "other company" share
+    dense = {}
+    for name, emb in (("공개 KURE (dense, 필터 없음)", "public"), ("미세조정 KURE (dense, 필터 없음)", "m3")):
+        env.dense_prepare(emb, env.q)
+        dense[name] = [env.topk(env._dense[emb][q].astype(np.float32), None, 10) for q in env.q]
     top5 = {x["qid"]: R["v2 최종"][i][:5] for i, x in enumerate(its)}
     ctx = [{"qid": x["qid"], "chunk_ids": top5.get(x["qid"], []), "chunks": [env.texts[env.idx_of[c]] for c in top5.get(x["qid"], [])]}
            for x in its]
@@ -83,7 +91,7 @@ def retrieval():
     out = {"n_items_with_gold": len(its), "configs": {k: eval_v2.key(c) for k, c in cfg.items()}, "results": res,
            "breakdown": by, "paired": paired}
     (OUT / "retrieval.json").write_text(json.dumps(out, ensure_ascii=False, indent=1, default=str))
-    (OUT / "rankings.json").write_text(json.dumps({"qids": [x["qid"] for x in its], "rankings": R}, ensure_ascii=False))
+    (OUT / "rankings.json").write_text(json.dumps({"qids": [x["qid"] for x in its], "rankings": R, "analysis_dense": dense}, ensure_ascii=False))
     print(json.dumps({k: {m: round(v[m], 3) for m in ("R@1", "R@5", "MRR@10")} for k, v in res.items()}, ensure_ascii=False, indent=1))
 
 

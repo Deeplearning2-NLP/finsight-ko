@@ -18,13 +18,16 @@ HF = Path(os.environ.get("HF_HOME", "/mnt/urp_jwl_shared/bk/hf_cache")) / "hub"
 FILES = ["data/eval/human_test_v1.jsonl", "docs/human_test_protocol.md", "scripts/human_test_eval.py", "scripts/human_test_run.sh",
          "scripts/human_test_report.py", "scripts/human_test_lock.py", "scripts/numeric_qa.py", "scripts/numeric_qa_v2.py",
          "scripts/eval_v2.py", "data/processed/corpus_a.jsonl", "data/processed/corpus_a_unitfix_AB.jsonl",
-         "data/processed/financials_a.csv", "outputs/midterm/selection_v2.json"]
+         "data/processed/financials_a.csv", "outputs/midterm/selection_v2.json",
+         # 12/6 re-lock (section 3a): stored-set comparisons, read by the report
+         "scripts/three_set_pairs.py", "outputs/midterm/three_set_pairs.json", "scripts/eval_corpus_a_diagnostics.py"]
 M = "outputs/midterm"
 MODELS = {"미세조정 KURE (M3 hard, seed 42)": f"{M}/kure-m-hard", "KLUE-RoBERTa 재정렬기": f"{M}/reranker-klue",
           "bge 재정렬기 미세조정": f"{M}/reranker-bge", "M3 hard 코퍼스 임베딩": f"{M}/emb_m_hard.npy",
           "공개 KURE 코퍼스 임베딩": "outputs/proposal/emb_kure_base.npy",
           "공개 KURE (nlpai-lab/KURE-v1)": "hf:models--nlpai-lab--KURE-v1",
-          "EXAONE-3.5-7.8B-Instruct": "hf:models--LGAI-EXAONE--EXAONE-3.5-7.8B-Instruct"}
+          "EXAONE-3.5-7.8B-Instruct": "hf:models--LGAI-EXAONE--EXAONE-3.5-7.8B-Instruct",
+          "bge 재정렬기 학습 없음 (BAAI/bge-reranker-v2-m3)": "hf:models--BAAI--bge-reranker-v2-m3"}
 
 
 def path_of(p):
