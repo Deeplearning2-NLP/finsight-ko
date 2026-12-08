@@ -108,7 +108,7 @@
 | 12-7 | I8 검수 16 +25.0 [+6.2, +43.9] / 미검수 118 +14.4 / 94 +17.0 / 24 +4.2 | 자체 test 134 | `$P scripts/i8_reviewed_split.py` (저장 순위만) | `$M/rankings_evalset_v1_test.json`, v1.1 점검 목록 | `$M/i8_reviewed_split.json` | `235a745` | 42 | 사후 |
 
 ## §13 사람 작성 새 test
-잠금 `bc54742` → 재잠금 `d260882`(프로토콜 3a), 실행 1회 `tmux new -d -s human "bash scripts/human_test_run.sh"` (12/6). 실행 스크립트 첫 단계가 `docs/human_test_lock.sha256` 24개를 검사한다(실행 당시 파일 기준이므로 커밋 `d260882`에서 verify한다. 12/8 경로 비공개 처리로 스크립트 3개가 바뀜, decisions.md 2026-12-08).
+잠금 `bc54742` → 재잠금 `d260882`(프로토콜 3a), 실행 1회 `tmux new -d -s human "bash scripts/human_test_run.sh"` (12/6). 실행 스크립트 첫 단계가 `docs/human_test_lock.sha256` 24개를 검사한다(실행 당시 파일 기준이므로 커밋 `d260882`에서 verify한다. 12/8 경로 비공개 처리로 잠금 대상 스크립트 5개가 바뀜, decisions.md 2026-12-08).
 
 | # | 숫자 | 평가셋·n | 스크립트·명령 | 입력 | 출력 | 커밋 | seed | 표시 |
 |---|---|---|---|---|---|---|---|---|

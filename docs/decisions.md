@@ -4,7 +4,7 @@
 
 ## 2026-12-08 서버 경로·계정 이름 비공개 처리 (커밋 기록은 고치지 않음)
 - 레포 전체에서 서버 경로(`/mnt/...`)·계정 이름을 지웠다. 문서는 "서버 작업 디렉터리 (경로 비공개)"로 적는다. 실행 스크립트는 `cd "$(dirname "$0")/.."`로 레포 위치를 찾고, `HF_HOME`·vLLM 파이썬은 git 제외 파일 `scripts/local_env.sh`에서 읽는다(양식 `scripts/local_env.example.sh`). 서버 IP는 레포에 없었다.
-- **사람 test 잠금과의 관계:** 잠금 대상 중 `scripts/human_test_run.sh`, `scripts/human_test_eval.py`(사용법 주석), `scripts/human_test_lock.py`(HF_HOME 기본값)가 바뀌어, 지금 작업 트리에서는 `human_test_lock.py verify`가 이 3개를 불일치로 보고한다. 사람 test 실행(12/6)과 채점(12/7)은 이미 끝났고, 실행 당시 파일은 커밋 `d260882`에 그대로 있어 그 커밋에서 verify하면 통과한다. 프로토콜의 경로는 해시에서 빠지는 잠금 절 안이라 해시가 같다. 매니페스트는 다시 기록하지 않는다.
+- **사람 test 잠금과의 관계:** 잠금 대상 중 `scripts/human_test_run.sh`, `scripts/human_test_eval.py`·`scripts/numeric_qa.py`·`scripts/numeric_qa_v2.py`(사용법 주석 한 줄), `scripts/human_test_lock.py`(HF_HOME 기본값)가 바뀌어, 지금 작업 트리에서는 `human_test_lock.py verify`가 이 5개를 불일치로 보고한다(확인함). 커밋 `d260882`의 5개 파일 sha256은 매니페스트와 같다(확인함). 사람 test 실행(12/6)과 채점(12/7)은 이미 끝났고, 실행 당시 파일은 커밋 `d260882`에 그대로 있어 그 커밋에서 verify하면 통과한다. 프로토콜의 경로는 해시에서 빠지는 잠금 절 안이라 해시가 같다. 매니페스트는 다시 기록하지 않는다.
 - 12/11 발표까지 다른 실험은 하지 않는다.
 
 ## 2026-12-07 사람 test 수치 채점 키 확정, 채점 규칙, "틀린 문서 거부" 67문항 추가 생성
