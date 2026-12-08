@@ -30,10 +30,12 @@ GREY, BLUE, ORANGE, GREEN, SKY = "#999999", "#0072B2", "#E69F00", "#009E73", "#5
 NUM = {}
 
 
-def save(fig, name):
+def save(fig, name, tight=False):
     fig.tight_layout()
-    fig.savefig(OUT / f"{name}.png", dpi=300)
-    fig.savefig(OUT / f"{name}.pdf")
+    # tight: the long x-label was clipped (fig_reranker, 12/8); it is not counted in the tight box unless named
+    kw = {"bbox_inches": "tight", "pad_inches": 0.03, "bbox_extra_artists": [a.xaxis.label for a in fig.axes]} if tight else {}
+    fig.savefig(OUT / f"{name}.png", dpi=300, **kw)
+    fig.savefig(OUT / f"{name}.pdf", **kw)
     plt.close(fig)
 
 
@@ -144,7 +146,7 @@ def fig_reranker():
     ax.set_yticklabels([a for a, _, _ in rows])
     ax.set_xlim(0, 100)
     ax.set_xlabel("R@5 (%)  ·  LLM 생성 자체 평가셋 test 134문항\n검색: 미세조정 KURE + RRF + 필터")
-    save(fig, "fig_reranker")
+    save(fig, "fig_reranker", tight=True)
 
 
 def fig_g3():
