@@ -22,7 +22,7 @@ Stages (lock files in outputs/midterm/human_test/.ran_<stage>, one run each):
   wrongdoc_gen (vLLM venv, GPU): I5 wrong documents for the 67 items                      -> wrongdoc_rest.jsonl
   grade        (project venv)  : accuracy by group, retrieval vs reading, wrong-doc refusal,
                                  unsupported amounts                                         -> numeric_key.json
-Usage: CUDA_VISIBLE_DEVICES=1 /mnt/urp_jwl_shared/bk/vllm-venv/bin/python scripts/human_test_numeric_key.py wrongdoc_gen
+Usage: CUDA_VISIBLE_DEVICES=1 <vLLM 가상환경>/bin/python scripts/human_test_numeric_key.py wrongdoc_gen
        .venv/bin/python scripts/human_test_numeric_key.py grade"""
 import hashlib
 import json

@@ -1,6 +1,6 @@
 #!/bin/bash
 # v2: wait for mined rerankers, dev stages (v1 A-D, FinDartBench E), then each test once. Resumable (.done_v2_*).
-cd /mnt/urp_jwl_shared/bk/finsight-ko
+cd "$(dirname "$0")/.."
 L=outputs/midterm/logs/v2.log; D=outputs/midterm/logs
 export CUDA_VISIBLE_DEVICES=${GPU:-0}
 log(){ echo "[$(date '+%F %T')] $*" | tee -a $L; }

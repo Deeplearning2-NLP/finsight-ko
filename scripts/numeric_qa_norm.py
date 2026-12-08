@@ -6,7 +6,7 @@ of a table that has a "(단위: X)" line:
   s1_unitcell : "3,512,847" -> "3,512,847백만원"                          (unit on every cell; peer-review suggestion)
   s1_krw      : "3,512,847" -> "3조 5,128억 4,700만원"                     (already converted to 원 by Python)
 Scored like numeric_qa.py: strict (+-0.5% of answer_value / answer_alt) and unit-free (10^k scale allowed).
-Usage: CUDA_VISIBLE_DEVICES=0 /mnt/urp_jwl_shared/bk/vllm-venv/bin/python scripts/numeric_qa_norm.py generate
+Usage: CUDA_VISIBLE_DEVICES=0 <vLLM 가상환경>/bin/python scripts/numeric_qa_norm.py generate
        .venv/bin/python scripts/numeric_qa_norm.py grade      -> outputs/midterm/qa_norm_dev.json
 """
 import json

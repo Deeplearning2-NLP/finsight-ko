@@ -1,6 +1,6 @@
 """Blank (no design) midterm deck: title + content + speaker notes (script, visual suggestion, time).
 Teammates do the design. Numbers from docs/midterm-report.md.
-Usage: /mnt/urp_jwl_shared/bk/venv_docs/bin/python scripts/make_slides_pptx.py OUT.pptx
+Usage: <문서용 가상환경>/bin/python scripts/make_slides_pptx.py OUT.pptx
 """
 import sys
 

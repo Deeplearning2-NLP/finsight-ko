@@ -13,7 +13,7 @@ in corpus_a whose text contains the reported figure (in the table's unit) — fo
 the source chunk is the gold (plus same-report chunks containing the answer's key sentence).
 5 unanswerable -> categories a 사업보고서 never contains x company, phrased by the LLM; gold = [].
 
-Usage: CUDA_VISIBLE_DEVICES=3 /mnt/urp_jwl_shared/bk/vllm-venv/bin/python scripts/evalset_draft.py --stage generate
+Usage: CUDA_VISIBLE_DEVICES=3 <vLLM 가상환경>/bin/python scripts/evalset_draft.py --stage generate
        python scripts/evalset_draft.py --stage build       (project venv: query_meta checks, gold search)
 Outputs: data/eval/evalset_draft_candidates.jsonl, data/eval/evalset_draft.jsonl (140 items), outputs/midterm/evalset_draft_stats.json
 """

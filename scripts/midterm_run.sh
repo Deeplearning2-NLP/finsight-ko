@@ -3,14 +3,14 @@
 # outputs/midterm/.done_<step>; re-running skips those. Run inside tmux so a VPN drop does not stop it:
 #   tmux new -d -s midterm 'bash scripts/midterm_run.sh'      # progress: outputs/midterm/logs/pipeline.log
 set -uo pipefail
-ROOT=/mnt/urp_jwl_shared/bk/finsight-ko
+ROOT=$(cd "$(dirname "$0")/.." && pwd)
 cd "$ROOT"
 source .venv/bin/activate
-export HF_HOME=/mnt/urp_jwl_shared/bk/hf_cache TOKENIZERS_PARALLELISM=false
+source scripts/local_env.sh; export TOKENIZERS_PARALLELISM=false
 M=outputs/midterm
 LOG=$M/logs
 mkdir -p "$LOG"
-VLLM=/mnt/urp_jwl_shared/bk/vllm-venv/bin/python
+VLLM=$VLLM_PY
 say() { echo "[$(date -u +%F' '%T)] $*" | tee -a "$LOG/pipeline.log"; }
 
 wait_gpu() {  # wait until GPU $1 has < 2 GB in use (do not collide with other users' jobs)

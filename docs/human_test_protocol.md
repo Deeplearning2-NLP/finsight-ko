@@ -3,7 +3,7 @@
 <!-- LOCK BEGIN -->
 ## 잠금 (2차: 2026-12-06 실행 전 재잠금, 근거: 교수님 12/4 점검 피드백 → 3a절)
 - 아래 파일·체크포인트의 sha256을 `docs/human_test_lock.sha256`에 기록했다. `scripts/human_test_run.sh`는 맨 먼저 `scripts/human_test_lock.py verify`를 돌리고, **하나라도 다르면 실행을 멈춘다.**
-- 이 프로토콜 파일의 해시는 이 "잠금" 절(LOCK 표시 사이)을 뺀 본문으로 계산한다. 디렉터리 해시는 "상대 경로  sha256" 줄들의 sha256, HF 모델은 `refs/main`이 가리키는 스냅샷이다(`HF_HOME=/mnt/urp_jwl_shared/bk/hf_cache`).
+- 이 프로토콜 파일의 해시는 이 "잠금" 절(LOCK 표시 사이)을 뺀 본문으로 계산한다. 디렉터리 해시는 "상대 경로  sha256" 줄들의 sha256, HF 모델은 `refs/main`이 가리키는 스냅샷이다(`HF_HOME` = 서버 HF 캐시, 경로 비공개).
 - 문항: `data/eval/human_test_v1.jsonl` 100문항. **해시가 1차 잠금과 같음을 assert로 확인했다**(`440687af…186a`).
 - **1차 잠금 `bc54742`(12/4) 대비 바뀐 것:**
   - 바뀐 파일: `docs/human_test_protocol.md`, `scripts/human_test_eval.py`, `scripts/human_test_report.py`, `scripts/human_test_lock.py`

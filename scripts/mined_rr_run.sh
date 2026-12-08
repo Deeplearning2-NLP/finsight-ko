@@ -1,5 +1,5 @@
 #!/bin/bash
-cd /mnt/urp_jwl_shared/bk/finsight-ko
+cd "$(dirname "$0")/.."
 L=outputs/midterm/logs/mined_rr.log; D=outputs/midterm/logs
 log(){ echo "[$(date '+%F %T')] $*" | tee -a $L; }
 step(){ n=$1; g=$2; shift 2; [ -f $D/.done_mr_$n ] && { log "skip $n"; return; }; log "start $n"; CUDA_VISIBLE_DEVICES=$g "$@" >> $L 2>&1 && touch $D/.done_mr_$n && log "done $n" || { log "FAIL $n"; exit 1; }; }

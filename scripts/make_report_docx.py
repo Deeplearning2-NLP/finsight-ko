@@ -1,5 +1,5 @@
 """Build the midterm report as Word (.docx). Numbers are copied from docs/midterm-report.md (sections 0-16).
-Usage: /mnt/urp_jwl_shared/bk/venv_docs/bin/python scripts/make_report_docx.py OUT.docx
+Usage: <문서용 가상환경>/bin/python scripts/make_report_docx.py OUT.docx
 """
 import sys
 

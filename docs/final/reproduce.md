@@ -3,7 +3,7 @@
 `docs/final/results.md` §0, §3–§7, §12, §13의 숫자마다 한 행. 2026-12-08 정리.
 
 ## 공통
-- **환경:** `P=.venv/bin/python` (검색·학습·채점), `V=<vLLM 가상환경>/bin/python` (EXAONE-3.5-7.8B 생성, vLLM). `HF_HOME=<HF 캐시 경로>`. GPU는 `nvidia-smi`로 빈 것 1장을 골라 `CUDA_VISIBLE_DEVICES`로 준다(RTX 4090 기준).
+- **환경:** `P=.venv/bin/python` (검색·학습·채점), `V=<vLLM 가상환경>/bin/python` (EXAONE-3.5-7.8B 생성, vLLM). `HF_HOME=<HF 캐시 경로>`. 경로는 `scripts/local_env.sh`(git 제외, 양식 `scripts/local_env.example.sh`)에 적는다. GPU는 `nvidia-smi`로 빈 것 1장을 골라 `CUDA_VISIBLE_DEVICES`로 준다(RTX 4090 기준).
 - **git에 없는 것:** `data/`(원문·코퍼스·평가셋·학습 쌍, 재배포 제한 포함), `outputs/`(체크포인트·순위·결과 JSON), `.env`(OpenDART 키). 다시 만드는 순서는 `docs/handoff.md`와 아래 행의 명령. 체크포인트·임베딩·HF 모델의 sha256은 `docs/human_test_lock.sha256`.
 - **분할·ID:** `splits/` (아래 "분할 파일"). 학습·평가 겹침 0 확인: `$P scripts/check_splits.py`
 - **학습 설정:** `configs/kure_m_hard.yaml`, `configs/reranker_klue.yaml`, `configs/reranker_bge.yaml`
@@ -108,7 +108,7 @@
 | 12-7 | I8 검수 16 +25.0 [+6.2, +43.9] / 미검수 118 +14.4 / 94 +17.0 / 24 +4.2 | 자체 test 134 | `$P scripts/i8_reviewed_split.py` (저장 순위만) | `$M/rankings_evalset_v1_test.json`, v1.1 점검 목록 | `$M/i8_reviewed_split.json` | `235a745` | 42 | 사후 |
 
 ## §13 사람 작성 새 test
-잠금 `bc54742` → 재잠금 `d260882`(프로토콜 3a), 실행 1회 `tmux new -d -s human "bash scripts/human_test_run.sh"` (12/6). 실행 스크립트 첫 단계가 `docs/human_test_lock.sha256` 24개를 검사한다.
+잠금 `bc54742` → 재잠금 `d260882`(프로토콜 3a), 실행 1회 `tmux new -d -s human "bash scripts/human_test_run.sh"` (12/6). 실행 스크립트 첫 단계가 `docs/human_test_lock.sha256` 24개를 검사한다(실행 당시 파일 기준이므로 커밋 `d260882`에서 verify한다. 12/8 경로 비공개 처리로 스크립트 3개가 바뀜, decisions.md 2026-12-08).
 
 | # | 숫자 | 평가셋·n | 스크립트·명령 | 입력 | 출력 | 커밋 | seed | 표시 |
 |---|---|---|---|---|---|---|---|---|

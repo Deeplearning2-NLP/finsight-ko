@@ -2,6 +2,11 @@
 
 새 결정은 위에 추가한다. 형식: 날짜 — 결정 — 이유.
 
+## 2026-12-08 서버 경로·계정 이름 비공개 처리 (커밋 기록은 고치지 않음)
+- 레포 전체에서 서버 경로(`/mnt/...`)·계정 이름을 지웠다. 문서는 "서버 작업 디렉터리 (경로 비공개)"로 적는다. 실행 스크립트는 `cd "$(dirname "$0")/.."`로 레포 위치를 찾고, `HF_HOME`·vLLM 파이썬은 git 제외 파일 `scripts/local_env.sh`에서 읽는다(양식 `scripts/local_env.example.sh`). 서버 IP는 레포에 없었다.
+- **사람 test 잠금과의 관계:** 잠금 대상 중 `scripts/human_test_run.sh`, `scripts/human_test_eval.py`(사용법 주석), `scripts/human_test_lock.py`(HF_HOME 기본값)가 바뀌어, 지금 작업 트리에서는 `human_test_lock.py verify`가 이 3개를 불일치로 보고한다. 사람 test 실행(12/6)과 채점(12/7)은 이미 끝났고, 실행 당시 파일은 커밋 `d260882`에 그대로 있어 그 커밋에서 verify하면 통과한다. 프로토콜의 경로는 해시에서 빠지는 잠금 절 안이라 해시가 같다. 매니페스트는 다시 기록하지 않는다.
+- 12/11 발표까지 다른 실험은 하지 않는다.
+
 ## 2026-12-07 사람 test 수치 채점 키 확정, 채점 규칙, "틀린 문서 거부" 67문항 추가 생성
 - **채점 키:** `docs/deliverables/human_test/numeric_answer_key.xlsx` (팀 확정본, sha256 `672c7fc8…2fee`). 팀이 정답 원문만 보고 채점 방식·채점 값·비교형 정답 회사를 정했고, 시스템 출력은 아무도 보지 않았다. 노란 칸 외 열은 12/6 시트와 같다(확인). 결과: 단일 37 / 모두 21 / 회사+값 12, 묶음 6계정 34 / 계정 확장 32 / 본문 4.
 - **채점 규칙(채점 전에 커밋, `scripts/human_test_numeric_key.py`):** 각 조건의 최종 답 = key_value + 답 문장(OpenDART 조건은 조회했으면 조회 값 + 설명 답, 아니면 RAG 답 — 중간과 같은 규칙).
@@ -33,7 +38,7 @@
 - 12/4 dry-run 때 검색 단계가 dev 질문 점수를 공용 캐시 `outputs/midterm/cache_v2`에 썼다. 결과에 영향이 없어 그대로 둔다.
 
 ## 2026-12-04 사람 test 잠금 (커밋 `bc54742`)
-- dry-run(자체 dev 70문항, `scripts/human_test_run.sh --dryrun`, 출력은 `outputs/dryrun/`만)에서 검색·재정렬기·수치 3조건·보조 조건(단위 수정 근거)·RAG 점검 3종·결과표·그림 1이 모두 돌았다. 19:29:38 → 19:33:54, GPU 1장, `HF_HOME=/mnt/urp_jwl_shared/bk/hf_cache`.
+- dry-run(자체 dev 70문항, `scripts/human_test_run.sh --dryrun`, 출력은 `outputs/dryrun/`만)에서 검색·재정렬기·수치 3조건·보조 조건(단위 수정 근거)·RAG 점검 3종·결과표·그림 1이 모두 돌았다. 19:29:38 → 19:33:54, GPU 1장, `HF_HOME` = 서버 HF 캐시 (경로 비공개).
 - dry-run 뒤 수치 묶음 표시 이름만 고쳤다("API 밖" → "본문 (API 밖)", 집계는 같음).
 - 잠금 대상: `data/eval/human_test_v1.jsonl`(100문항, `authoring`·`num_group` 포함), 프로토콜(잠금 절 제외), 평가·실행·보고·잠금 스크립트, 코퍼스 2종, 재무 CSV, `selection_v2.json`, 체크포인트·임베딩·HF 모델 7개 = sha256 20개(`docs/human_test_lock.sha256`, 프로토콜 맨 위 "잠금" 절).
 - 계획은 12/5였으나 dry-run이 12/4에 통과해 하루 앞당겼다. 실행은 계획대로 12/6 한 번.

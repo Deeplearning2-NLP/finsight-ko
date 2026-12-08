@@ -14,7 +14,7 @@ ROOT = Path(__file__).resolve().parents[1]
 MANIFEST = ROOT / "docs/human_test_lock.sha256"
 PROTOCOL = ROOT / "docs/human_test_protocol.md"
 BEGIN, END = "<!-- LOCK BEGIN -->", "<!-- LOCK END -->"
-HF = Path(os.environ.get("HF_HOME", "/mnt/urp_jwl_shared/bk/hf_cache")) / "hub"
+HF = Path(os.environ.get("HF_HOME", str(Path.home() / ".cache/huggingface"))) / "hub"
 FILES = ["data/eval/human_test_v1.jsonl", "docs/human_test_protocol.md", "scripts/human_test_eval.py", "scripts/human_test_run.sh",
          "scripts/human_test_report.py", "scripts/human_test_lock.py", "scripts/numeric_qa.py", "scripts/numeric_qa_v2.py",
          "scripts/eval_v2.py", "data/processed/corpus_a.jsonl", "data/processed/corpus_a_unitfix_AB.jsonl",

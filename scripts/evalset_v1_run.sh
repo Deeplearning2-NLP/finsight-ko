@@ -1,6 +1,6 @@
 #!/bin/bash
 # evalset v1: dev selection -> test once. Resumable via .done_* markers. Log: outputs/midterm/logs/evalset_v1.log
-cd /mnt/urp_jwl_shared/bk/finsight-ko
+cd "$(dirname "$0")/.."
 L=outputs/midterm/logs/evalset_v1.log; D=outputs/midterm/logs
 export CUDA_VISIBLE_DEVICES=${GPU:-0}
 log(){ echo "[$(date '+%F %T')] $*" | tee -a $L; }

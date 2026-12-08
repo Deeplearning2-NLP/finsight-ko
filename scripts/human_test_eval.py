@@ -6,7 +6,7 @@ docs/decisions.md):
   numeric_gen (vLLM venv, GPU):   LLM alone / RAG / RAG + OpenDART on numeric items          -> numeric_raw.jsonl
   numeric_grade (project venv):   accuracy inside / outside the 6 OpenDART accounts          -> numeric.json
 Usage: CUDA_VISIBLE_DEVICES=0 .venv/bin/python scripts/human_test_eval.py retrieval
-       CUDA_VISIBLE_DEVICES=0 /mnt/urp_jwl_shared/bk/vllm-venv/bin/python scripts/human_test_eval.py numeric_gen
+       CUDA_VISIBLE_DEVICES=0 <vLLM 가상환경>/bin/python scripts/human_test_eval.py numeric_gen
        .venv/bin/python scripts/human_test_eval.py numeric_grade
 """
 import hashlib

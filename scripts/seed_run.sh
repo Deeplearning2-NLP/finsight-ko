@@ -4,7 +4,7 @@
 # Resumable: outputs/midterm/.done_seed_<step>. Log: outputs/midterm/logs/seed_pipeline.log
 set -u
 cd "$(dirname "$0")/.." && source .venv/bin/activate
-export HF_HOME=/mnt/urp_jwl_shared/bk/hf_cache
+source scripts/local_env.sh
 M=outputs/midterm; L=$M/logs; mkdir -p $L
 log(){ echo "[$(date '+%F %T')] $*" | tee -a $L/seed_pipeline.log; }
 step(){ local name=$1 gpu=$2; shift 2

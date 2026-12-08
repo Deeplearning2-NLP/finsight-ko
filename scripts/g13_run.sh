@@ -5,9 +5,9 @@
 #   lane3 GPU3: bge reranker on f_rule, then (after judge) bge on f_judge, r_judge embeddings
 #   final GPU0: dev comparison (g3_dev_eval.py)
 # Log: outputs/midterm/logs/g13.log
-cd /mnt/urp_jwl_shared/bk/finsight-ko
-export HF_HOME=/mnt/urp_jwl_shared/bk/hf_cache TOKENIZERS_PARALLELISM=false VLLM_USE_FLASHINFER_SAMPLER=0
-L=outputs/midterm/logs/g13.log; D=outputs/midterm/logs; V=/mnt/urp_jwl_shared/bk/vllm-venv/bin/python; P=.venv/bin/python
+cd "$(dirname "$0")/.."
+source scripts/local_env.sh; export TOKENIZERS_PARALLELISM=false VLLM_USE_FLASHINFER_SAMPLER=0
+L=outputs/midterm/logs/g13.log; D=outputs/midterm/logs; V=$VLLM_PY; P=.venv/bin/python
 log(){ echo "[$(date '+%F %T')] $*" | tee -a $L; }
 step(){ n=$1; g=$2; shift 2; [ -f $D/.done_g13_$n ] && return 0; log "start $n (gpu $g)"
   CUDA_VISIBLE_DEVICES=$g "$@" >> $D/g13_$n.log 2>&1 && { touch $D/.done_g13_$n; log "done  $n"; } || { log "FAIL  $n"; return 1; }; }

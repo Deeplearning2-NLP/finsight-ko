@@ -222,7 +222,7 @@
 - 그림: `scripts/final_figures.py`
 - 사람 test: `scripts/human_test_eval.py`
 
-데이터·체크포인트는 git에 없다(서버 `/mnt/urp_jwl_shared/bk/finsight-ko/data`, `outputs/`).
+데이터·체크포인트는 git에 없다(서버 작업 디렉터리 (경로 비공개)의 `data/`, `outputs/`).
 
 ## 12. 12/2 추가 작업 (I1–I8, `docs/final/final-tasks-2.md`)
 test는 새로 돌리지 않았다. I8은 저장된 순위만 다시 읽었고, 나머지는 dev·공시 밖 벤치마크·FDB train에서만 잰다.

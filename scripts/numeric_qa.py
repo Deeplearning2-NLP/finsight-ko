@@ -13,7 +13,7 @@ Stages:
   grade    (project venv):      metrics                         -> outputs/midterm/qa_results_<split>.json
 Usage:
   CUDA_VISIBLE_DEVICES=0 .venv/bin/python scripts/numeric_qa.py contexts
-  CUDA_VISIBLE_DEVICES=0 /mnt/urp_jwl_shared/bk/vllm-venv/bin/python scripts/numeric_qa.py generate --split dev
+  CUDA_VISIBLE_DEVICES=0 <vLLM 가상환경>/bin/python scripts/numeric_qa.py generate --split dev
   .venv/bin/python scripts/numeric_qa.py grade --split dev
 """
 from __future__ import annotations

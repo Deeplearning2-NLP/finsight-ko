@@ -15,7 +15,7 @@ I5 checks: (1) retrieval vs reading — RAG accuracy when a gold chunk is / is n
 Sets: dev26 (evalset v1 dev numeric, 6 accounts), dev_ext20 (scripts/build_dev_ext.py, dev only), dev narrative
    comparisons (v1 dev type 2/3 without a numeric answer: the planner must NOT look anything up).
 Usage: CUDA_VISIBLE_DEVICES=0 .venv/bin/python scripts/numeric_qa_v2.py contexts
-       CUDA_VISIBLE_DEVICES=0 /mnt/urp_jwl_shared/bk/vllm-venv/bin/python scripts/numeric_qa_v2.py generate
+       CUDA_VISIBLE_DEVICES=0 <vLLM 가상환경>/bin/python scripts/numeric_qa_v2.py generate
        .venv/bin/python scripts/numeric_qa_v2.py grade        -> outputs/midterm/qa_v2_dev.json
 """
 import csv

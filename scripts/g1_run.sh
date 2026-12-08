@@ -1,8 +1,8 @@
 #!/bin/bash
 # G1 dev pipeline (no test). Resumable via .done_g1_*. Log: outputs/midterm/logs/g1.log
-cd /mnt/urp_jwl_shared/bk/finsight-ko
-export HF_HOME=/mnt/urp_jwl_shared/bk/hf_cache TOKENIZERS_PARALLELISM=false VLLM_USE_FLASHINFER_SAMPLER=0
-L=outputs/midterm/logs/g1.log; D=outputs/midterm/logs; V=/mnt/urp_jwl_shared/bk/vllm-venv/bin/python
+cd "$(dirname "$0")/.."
+source scripts/local_env.sh; export TOKENIZERS_PARALLELISM=false VLLM_USE_FLASHINFER_SAMPLER=0
+L=outputs/midterm/logs/g1.log; D=outputs/midterm/logs; V=$VLLM_PY
 log(){ echo "[$(date '+%F %T')] $*" | tee -a $L; }
 step(){ n=$1; shift; [ -f $D/.done_g1_$n ] && { log "skip $n"; return; }; log "start $n"; "$@" >> $L 2>&1 && touch $D/.done_g1_$n && log "done $n" || { log "FAIL $n"; exit 1; }; }
 export CUDA_VISIBLE_DEVICES=${GPU:-0}

@@ -1,9 +1,9 @@
 """Q6 step 2: generate questions for the pilot chunks with an open model on the server (vLLM).
 
-Runs in the separate vLLM venv (/mnt/urp_jwl_shared/bk/vllm-venv); standard library + vllm only.
+Runs in the separate vLLM venv (<vLLM 가상환경>); standard library + vllm only.
 Generation LLM (Qwen) != future system/answer LLM (EXAONE family), per decisions.md 2026-10-20.
 
-Usage: CUDA_VISIBLE_DEVICES=1 /mnt/urp_jwl_shared/bk/vllm-venv/bin/python scripts/pairs_pilot_generate.py
+Usage: CUDA_VISIBLE_DEVICES=1 <vLLM 가상환경>/bin/python scripts/pairs_pilot_generate.py
        [--in r2_source_chunks.jsonl --prefix r2]   (R2: OpenDART originals)
 Outputs: data/train/<prefix>_generations.jsonl, data/train/<prefix>_generation_config.json
 

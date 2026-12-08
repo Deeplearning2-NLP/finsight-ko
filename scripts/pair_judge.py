@@ -1,7 +1,7 @@
 """G3: LLM judge for M1 training pairs (EXAONE-3.5-7.8B, the answer LLM; not the generator Qwen).
 Label each (question, positive chunk) as 답가능 / 모호 / 오류 with the team's review criteria; agreement with the
 99 consensus-reviewed pairs is measured in scripts/pair_filter_select.py.
-Usage: CUDA_VISIBLE_DEVICES=0 /mnt/urp_jwl_shared/bk/vllm-venv/bin/python scripts/pair_judge.py
+Usage: CUDA_VISIBLE_DEVICES=0 <vLLM 가상환경>/bin/python scripts/pair_judge.py
 Output: outputs/midterm/pair_judge.jsonl (pair_id, label, reason)"""
 import json
 import re

@@ -1,7 +1,7 @@
 // FinSight-ko 중간 발표 슬라이드 (MidProgress 가이드 4.1 구성, 10장 + 백업). 프로포절 덱 스타일.
 const fs = require("fs");
 const pptxgen = require("pptxgenjs");
-const { applyTheme } = require(process.env.APPLY_THEME || "/mnt/skills/public/pptx/scripts/apply_theme.js");
+const { applyTheme } = require(process.env.APPLY_THEME || "./apply_theme.js");
 const CFG = JSON.parse(fs.readFileSync(__dirname + "/config.json", "utf8"));
 const HR = CFG.human || {};
 
