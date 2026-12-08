@@ -1,0 +1,19 @@
+# KLUE-RoBERTa 재정렬기 (직접 학습). 값은 scripts/train_reranker_m.py와 outputs/midterm/reranker_meta_klue.json에서 옮김.
+name: KLUE-RoBERTa 재정렬기
+script: scripts/train_reranker_m.py
+command: CUDA_VISIBLE_DEVICES=<빈 GPU> .venv/bin/python scripts/train_reranker_m.py --base klue/roberta-base --tag klue
+commit: df76c9c   # 2026-11-17
+base_model: klue/roberta-base
+train_pairs: data/train/pairs_m1.jsonl   # 같은 4,646쌍 (splits/train_pairs_m1_ids.jsonl)
+rows: 16093   # 양성 4,646 + 저장된 음성(다른 연도 / 다른 섹션 / 다른 회사) 라벨 0
+loss: BinaryCrossEntropyLoss
+batch_size: 16
+learning_rate: 2.0e-5
+warmup_ratio: 0.1
+epochs: 1
+steps: 1006
+max_length: 512   # 질문 + 청크
+precision: bf16
+seed: 42   # 반복 seed 43, 44 (outputs/midterm/reranker_meta_klue_s43.json, _s44.json)
+rerank_depth: 20   # 미세조정 KURE + RRF + 필터 상위 20개
+checkpoint: outputs/midterm/reranker-klue   # git 제외, sha256은 docs/human_test_lock.sha256

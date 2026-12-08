@@ -1,0 +1,585 @@
+{
+ "eval_companies": [
+  "삼성전자",
+  "SK하이닉스",
+  "LG전자",
+  "현대자동차",
+  "기아",
+  "SK텔레콤",
+  "한국전력공사",
+  "국민은행",
+  "HMM",
+  "두나무"
+ ],
+ "eval_fiscal_years": [
+  2022,
+  2023,
+  2024
+ ],
+ "eval_filings": [
+  {
+   "corp_name": "삼성전자",
+   "fiscal_year": "2022",
+   "rcept_no": "20230307000542",
+   "report_nm": "사업보고서 (2022.12)"
+  },
+  {
+   "corp_name": "삼성전자",
+   "fiscal_year": "2023",
+   "rcept_no": "20240312000736",
+   "report_nm": "사업보고서 (2023.12)"
+  },
+  {
+   "corp_name": "삼성전자",
+   "fiscal_year": "2024",
+   "rcept_no": "20250311001085",
+   "report_nm": "사업보고서 (2024.12)"
+  },
+  {
+   "corp_name": "SK하이닉스",
+   "fiscal_year": "2022",
+   "rcept_no": "20230321001209",
+   "report_nm": "사업보고서 (2022.12)"
+  },
+  {
+   "corp_name": "SK하이닉스",
+   "fiscal_year": "2023",
+   "rcept_no": "20240319000684",
+   "report_nm": "사업보고서 (2023.12)"
+  },
+  {
+   "corp_name": "SK하이닉스",
+   "fiscal_year": "2024",
+   "rcept_no": "20250319000665",
+   "report_nm": "사업보고서 (2024.12)"
+  },
+  {
+   "corp_name": "LG전자",
+   "fiscal_year": "2022",
+   "rcept_no": "20230317000955",
+   "report_nm": "사업보고서 (2022.12)"
+  },
+  {
+   "corp_name": "LG전자",
+   "fiscal_year": "2023",
+   "rcept_no": "20240318000755",
+   "report_nm": "사업보고서 (2023.12)"
+  },
+  {
+   "corp_name": "LG전자",
+   "fiscal_year": "2024",
+   "rcept_no": "20250317001029",
+   "report_nm": "사업보고서 (2024.12)"
+  },
+  {
+   "corp_name": "현대자동차",
+   "fiscal_year": "2022",
+   "rcept_no": "20240314001531",
+   "report_nm": "[기재정정]사업보고서 (2022.12)"
+  },
+  {
+   "corp_name": "현대자동차",
+   "fiscal_year": "2023",
+   "rcept_no": "20240313001451",
+   "report_nm": "사업보고서 (2023.12)"
+  },
+  {
+   "corp_name": "현대자동차",
+   "fiscal_year": "2024",
+   "rcept_no": "20250312001148",
+   "report_nm": "사업보고서 (2024.12)"
+  },
+  {
+   "corp_name": "기아",
+   "fiscal_year": "2022",
+   "rcept_no": "20230309000734",
+   "report_nm": "사업보고서 (2022.12)"
+  },
+  {
+   "corp_name": "기아",
+   "fiscal_year": "2023",
+   "rcept_no": "20240312000909",
+   "report_nm": "[기재정정]사업보고서 (2023.12)"
+  },
+  {
+   "corp_name": "기아",
+   "fiscal_year": "2024",
+   "rcept_no": "20250313001390",
+   "report_nm": "[기재정정]사업보고서 (2024.12)"
+  },
+  {
+   "corp_name": "SK텔레콤",
+   "fiscal_year": "2022",
+   "rcept_no": "20230320000235",
+   "report_nm": "사업보고서 (2022.12)"
+  },
+  {
+   "corp_name": "SK텔레콤",
+   "fiscal_year": "2023",
+   "rcept_no": "20240318000570",
+   "report_nm": "사업보고서 (2023.12)"
+  },
+  {
+   "corp_name": "SK텔레콤",
+   "fiscal_year": "2024",
+   "rcept_no": "20250317000684",
+   "report_nm": "사업보고서 (2024.12)"
+  },
+  {
+   "corp_name": "한국전력공사",
+   "fiscal_year": "2022",
+   "rcept_no": "20230525000309",
+   "report_nm": "[기재정정]사업보고서 (2022.12)"
+  },
+  {
+   "corp_name": "한국전력공사",
+   "fiscal_year": "2023",
+   "rcept_no": "20240329002856",
+   "report_nm": "[기재정정]사업보고서 (2023.12)"
+  },
+  {
+   "corp_name": "한국전력공사",
+   "fiscal_year": "2024",
+   "rcept_no": "20250318000747",
+   "report_nm": "사업보고서 (2024.12)"
+  },
+  {
+   "corp_name": "국민은행",
+   "fiscal_year": "2022",
+   "rcept_no": "20230316001101",
+   "report_nm": "사업보고서 (2022.12)"
+  },
+  {
+   "corp_name": "국민은행",
+   "fiscal_year": "2023",
+   "rcept_no": "20240814004195",
+   "report_nm": "[기재정정]사업보고서 (2023.12)"
+  },
+  {
+   "corp_name": "국민은행",
+   "fiscal_year": "2024",
+   "rcept_no": "20250314001552",
+   "report_nm": "사업보고서 (2024.12)"
+  },
+  {
+   "corp_name": "HMM",
+   "fiscal_year": "2022",
+   "rcept_no": "20230714000061",
+   "report_nm": "[기재정정]사업보고서 (2022.12)"
+  },
+  {
+   "corp_name": "HMM",
+   "fiscal_year": "2023",
+   "rcept_no": "20240328001188",
+   "report_nm": "[기재정정]사업보고서 (2023.12)"
+  },
+  {
+   "corp_name": "HMM",
+   "fiscal_year": "2024",
+   "rcept_no": "20250318000828",
+   "report_nm": "사업보고서 (2024.12)"
+  },
+  {
+   "corp_name": "두나무",
+   "fiscal_year": "2022",
+   "rcept_no": "20230331003960",
+   "report_nm": "사업보고서 (2022.12)"
+  },
+  {
+   "corp_name": "두나무",
+   "fiscal_year": "2023",
+   "rcept_no": "20240328001689",
+   "report_nm": "사업보고서 (2023.12)"
+  },
+  {
+   "corp_name": "두나무",
+   "fiscal_year": "2024",
+   "rcept_no": "20250328000589",
+   "report_nm": "[기재정정]사업보고서 (2024.12)"
+  }
+ ],
+ "train_companies": [
+  "DB손해보험",
+  "JB금융지주",
+  "LS",
+  "SK실트론",
+  "경남은행",
+  "교보생명보험",
+  "롯데건설",
+  "롯데카드",
+  "비바리퍼블리카",
+  "삼성E&A",
+  "셀바스AI",
+  "아시아나항공",
+  "에이치디현대오일뱅크",
+  "여천NCC",
+  "컬리",
+  "코스모화학",
+  "한국수력원자력",
+  "한화에너지",
+  "현대엔지니어링",
+  "현대캐피탈"
+ ],
+ "train_filings": [
+  {
+   "corp_name": "JB금융지주",
+   "fiscal_year": "2022",
+   "rcept_no": "20230330001609",
+   "report_nm": "[기재정정]사업보고서 (2022.12)"
+  },
+  {
+   "corp_name": "JB금융지주",
+   "fiscal_year": "2023",
+   "rcept_no": "20240507000432",
+   "report_nm": "[기재정정]사업보고서 (2023.12)"
+  },
+  {
+   "corp_name": "JB금융지주",
+   "fiscal_year": "2024",
+   "rcept_no": "20250319000926",
+   "report_nm": "사업보고서 (2024.12)"
+  },
+  {
+   "corp_name": "경남은행",
+   "fiscal_year": "2022",
+   "rcept_no": "20250327001194",
+   "report_nm": "[기재정정]사업보고서 (2022.12)"
+  },
+  {
+   "corp_name": "경남은행",
+   "fiscal_year": "2023",
+   "rcept_no": "20250327001202",
+   "report_nm": "[기재정정]사업보고서 (2023.12)"
+  },
+  {
+   "corp_name": "경남은행",
+   "fiscal_year": "2024",
+   "rcept_no": "20250317000814",
+   "report_nm": "사업보고서 (2024.12)"
+  },
+  {
+   "corp_name": "롯데카드",
+   "fiscal_year": "2022",
+   "rcept_no": "20230331003471",
+   "report_nm": "사업보고서 (2022.12)"
+  },
+  {
+   "corp_name": "롯데카드",
+   "fiscal_year": "2023",
+   "rcept_no": "20240401004439",
+   "report_nm": "사업보고서 (2023.12)"
+  },
+  {
+   "corp_name": "롯데카드",
+   "fiscal_year": "2024",
+   "rcept_no": "20250331002692",
+   "report_nm": "사업보고서 (2024.12)"
+  },
+  {
+   "corp_name": "현대캐피탈",
+   "fiscal_year": "2022",
+   "rcept_no": "20230331003877",
+   "report_nm": "사업보고서 (2022.12)"
+  },
+  {
+   "corp_name": "현대캐피탈",
+   "fiscal_year": "2023",
+   "rcept_no": "20240516001064",
+   "report_nm": "[기재정정]사업보고서 (2023.12)"
+  },
+  {
+   "corp_name": "현대캐피탈",
+   "fiscal_year": "2024",
+   "rcept_no": "20250331002733",
+   "report_nm": "사업보고서 (2024.12)"
+  },
+  {
+   "corp_name": "교보생명보험",
+   "fiscal_year": "2022",
+   "rcept_no": "20230331004194",
+   "report_nm": "사업보고서 (2022.12)"
+  },
+  {
+   "corp_name": "교보생명보험",
+   "fiscal_year": "2023",
+   "rcept_no": "20240430000629",
+   "report_nm": "[기재정정]사업보고서 (2023.12)"
+  },
+  {
+   "corp_name": "교보생명보험",
+   "fiscal_year": "2024",
+   "rcept_no": "20250515002959",
+   "report_nm": "[기재정정]사업보고서 (2024.12)"
+  },
+  {
+   "corp_name": "DB손해보험",
+   "fiscal_year": "2022",
+   "rcept_no": "20230831001199",
+   "report_nm": "[기재정정]사업보고서 (2022.12)"
+  },
+  {
+   "corp_name": "DB손해보험",
+   "fiscal_year": "2023",
+   "rcept_no": "20240430000990",
+   "report_nm": "[기재정정]사업보고서 (2023.12)"
+  },
+  {
+   "corp_name": "DB손해보험",
+   "fiscal_year": "2024",
+   "rcept_no": "20250814003767",
+   "report_nm": "[기재정정]사업보고서 (2024.12)"
+  },
+  {
+   "corp_name": "한국수력원자력",
+   "fiscal_year": "2022",
+   "rcept_no": "20230724000105",
+   "report_nm": "[기재정정]사업보고서 (2022.12)"
+  },
+  {
+   "corp_name": "한국수력원자력",
+   "fiscal_year": "2023",
+   "rcept_no": "20240401003968",
+   "report_nm": "사업보고서 (2023.12)"
+  },
+  {
+   "corp_name": "한국수력원자력",
+   "fiscal_year": "2024",
+   "rcept_no": "20250331002380",
+   "report_nm": "사업보고서 (2024.12)"
+  },
+  {
+   "corp_name": "한화에너지",
+   "fiscal_year": "2022",
+   "rcept_no": "20230331003309",
+   "report_nm": "사업보고서 (2022.12)"
+  },
+  {
+   "corp_name": "한화에너지",
+   "fiscal_year": "2023",
+   "rcept_no": "20240401003723",
+   "report_nm": "사업보고서 (2023.12)"
+  },
+  {
+   "corp_name": "한화에너지",
+   "fiscal_year": "2024",
+   "rcept_no": "20250331003865",
+   "report_nm": "사업보고서 (2024.12)"
+  },
+  {
+   "corp_name": "여천NCC",
+   "fiscal_year": "2022",
+   "rcept_no": "20230331000119",
+   "report_nm": "사업보고서 (2022.12)"
+  },
+  {
+   "corp_name": "여천NCC",
+   "fiscal_year": "2023",
+   "rcept_no": "20240401003639",
+   "report_nm": "사업보고서 (2023.12)"
+  },
+  {
+   "corp_name": "여천NCC",
+   "fiscal_year": "2024",
+   "rcept_no": "20250331003626",
+   "report_nm": "사업보고서 (2024.12)"
+  },
+  {
+   "corp_name": "에이치디현대오일뱅크",
+   "fiscal_year": "2022",
+   "rcept_no": "20230331003117",
+   "report_nm": "사업보고서 (2022.12)"
+  },
+  {
+   "corp_name": "에이치디현대오일뱅크",
+   "fiscal_year": "2023",
+   "rcept_no": "20240329000013",
+   "report_nm": "사업보고서 (2023.12)"
+  },
+  {
+   "corp_name": "에이치디현대오일뱅크",
+   "fiscal_year": "2024",
+   "rcept_no": "20250328000054",
+   "report_nm": "사업보고서 (2024.12)"
+  },
+  {
+   "corp_name": "코스모화학",
+   "fiscal_year": "2022",
+   "rcept_no": "20240327000855",
+   "report_nm": "[기재정정]사업보고서 (2022.12)"
+  },
+  {
+   "corp_name": "코스모화학",
+   "fiscal_year": "2023",
+   "rcept_no": "20240320001341",
+   "report_nm": "사업보고서 (2023.12)"
+  },
+  {
+   "corp_name": "코스모화학",
+   "fiscal_year": "2024",
+   "rcept_no": "20250318000926",
+   "report_nm": "사업보고서 (2024.12)"
+  },
+  {
+   "corp_name": "아시아나항공",
+   "fiscal_year": "2022",
+   "rcept_no": "20230829000707",
+   "report_nm": "[기재정정]사업보고서 (2022.12)"
+  },
+  {
+   "corp_name": "아시아나항공",
+   "fiscal_year": "2023",
+   "rcept_no": "20240325000904",
+   "report_nm": "[기재정정]사업보고서 (2023.12)"
+  },
+  {
+   "corp_name": "아시아나항공",
+   "fiscal_year": "2024",
+   "rcept_no": "20250318000756",
+   "report_nm": "사업보고서 (2024.12)"
+  },
+  {
+   "corp_name": "컬리",
+   "fiscal_year": "2022",
+   "rcept_no": "20230331002729",
+   "report_nm": "사업보고서 (2022.12)"
+  },
+  {
+   "corp_name": "컬리",
+   "fiscal_year": "2023",
+   "rcept_no": "20240329001957",
+   "report_nm": "사업보고서 (2023.12)"
+  },
+  {
+   "corp_name": "컬리",
+   "fiscal_year": "2024",
+   "rcept_no": "20250327000672",
+   "report_nm": "사업보고서 (2024.12)"
+  },
+  {
+   "corp_name": "비바리퍼블리카",
+   "fiscal_year": "2022",
+   "rcept_no": "20230331003986",
+   "report_nm": "사업보고서 (2022.12)"
+  },
+  {
+   "corp_name": "비바리퍼블리카",
+   "fiscal_year": "2023",
+   "rcept_no": "20240329003150",
+   "report_nm": "사업보고서 (2023.12)"
+  },
+  {
+   "corp_name": "비바리퍼블리카",
+   "fiscal_year": "2024",
+   "rcept_no": "20250328001827",
+   "report_nm": "사업보고서 (2024.12)"
+  },
+  {
+   "corp_name": "LS",
+   "fiscal_year": "2022",
+   "rcept_no": "20230328001040",
+   "report_nm": "[기재정정]사업보고서 (2022.12)"
+  },
+  {
+   "corp_name": "LS",
+   "fiscal_year": "2023",
+   "rcept_no": "20240328001620",
+   "report_nm": "[기재정정]사업보고서 (2023.12)"
+  },
+  {
+   "corp_name": "LS",
+   "fiscal_year": "2024",
+   "rcept_no": "20250814002856",
+   "report_nm": "[기재정정]사업보고서 (2024.12)"
+  },
+  {
+   "corp_name": "SK실트론",
+   "fiscal_year": "2022",
+   "rcept_no": "20230331001773",
+   "report_nm": "사업보고서 (2022.12)"
+  },
+  {
+   "corp_name": "SK실트론",
+   "fiscal_year": "2023",
+   "rcept_no": "20240329002433",
+   "report_nm": "사업보고서 (2023.12)"
+  },
+  {
+   "corp_name": "SK실트론",
+   "fiscal_year": "2024",
+   "rcept_no": "20250331002058",
+   "report_nm": "사업보고서 (2024.12)"
+  },
+  {
+   "corp_name": "롯데건설",
+   "fiscal_year": "2022",
+   "rcept_no": "20230331004378",
+   "report_nm": "사업보고서 (2022.12)"
+  },
+  {
+   "corp_name": "롯데건설",
+   "fiscal_year": "2023",
+   "rcept_no": "20240401003217",
+   "report_nm": "사업보고서 (2023.12)"
+  },
+  {
+   "corp_name": "롯데건설",
+   "fiscal_year": "2024",
+   "rcept_no": "20250331003610",
+   "report_nm": "사업보고서 (2024.12)"
+  },
+  {
+   "corp_name": "삼성E&A",
+   "fiscal_year": "2022",
+   "rcept_no": "20230831001403",
+   "report_nm": "[기재정정]사업보고서 (2022.12)"
+  },
+  {
+   "corp_name": "삼성E&A",
+   "fiscal_year": "2023",
+   "rcept_no": "20240329003421",
+   "report_nm": "[기재정정]사업보고서 (2023.12)"
+  },
+  {
+   "corp_name": "삼성E&A",
+   "fiscal_year": "2024",
+   "rcept_no": "20250814003670",
+   "report_nm": "[기재정정]사업보고서 (2024.12)"
+  },
+  {
+   "corp_name": "현대엔지니어링",
+   "fiscal_year": "2022",
+   "rcept_no": "20230330000992",
+   "report_nm": "사업보고서 (2022.12)"
+  },
+  {
+   "corp_name": "현대엔지니어링",
+   "fiscal_year": "2023",
+   "rcept_no": "20240328001259",
+   "report_nm": "사업보고서 (2023.12)"
+  },
+  {
+   "corp_name": "현대엔지니어링",
+   "fiscal_year": "2024",
+   "rcept_no": "20251111000074",
+   "report_nm": "[기재정정]사업보고서 (2024.12)"
+  },
+  {
+   "corp_name": "셀바스AI",
+   "fiscal_year": "2022",
+   "rcept_no": "20230421000558",
+   "report_nm": "[기재정정]사업보고서 (2022.12)"
+  },
+  {
+   "corp_name": "셀바스AI",
+   "fiscal_year": "2023",
+   "rcept_no": "20240320001677",
+   "report_nm": "사업보고서 (2023.12)"
+  },
+  {
+   "corp_name": "셀바스AI",
+   "fiscal_year": "2024",
+   "rcept_no": "20250321000597",
+   "report_nm": "사업보고서 (2024.12)"
+  }
+ ]
+}

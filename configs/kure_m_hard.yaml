@@ -1,0 +1,24 @@
+# 미세조정 KURE (M3 hard) — 모든 결과표의 "미세조정 KURE". 값은 scripts/train_embedding_m.py와 outputs/midterm/train_meta_hard.json에서 옮김.
+name: 미세조정 KURE (M3 hard)
+script: scripts/train_embedding_m.py
+command: CUDA_VISIBLE_DEVICES=<빈 GPU> .venv/bin/python scripts/train_embedding_m.py --neg hard
+commit: df76c9c   # 2026-11-17, 중간 실험 (체크포인트 생성)
+base_model: nlpai-lab/KURE-v1
+train_pairs: data/train/pairs_m1.jsonl   # 4,646쌍, ID는 splits/train_pairs_m1_ids.jsonl
+n_pairs: 4646
+train_companies: 20   # splits/companies.json, 평가 10개사와 겹침 0 (scripts/check_splits.py)
+negatives: hard   # 질문에 연도가 있으면 같은 회사 다른 사업연도 청크(2,155), 없으면 같은 회사 다른 섹션(2,568)
+selection: dev dense MRR@10 (FinDartBench dev), none 0.484 / easy 0.481 / hard 0.494 / hard50 0.491 / section 0.484 (outputs/midterm/selection_embed.json)
+loss: CachedMultipleNegativesRankingLoss (mini_batch_size 8)
+batch_size: 32
+batch_sampler: NO_DUPLICATES
+learning_rate: 1.0e-5
+warmup_ratio: 0.1
+epochs: 1
+steps: 146
+max_seq_length: 512
+precision: bf16
+seed: 42   # 반복 seed 43, 44: --seed 43 / 44 (outputs/midterm/train_meta_hard_s43.json, _s44.json)
+gpu: NVIDIA GeForce RTX 4090 (1장, 학습 231초, 최대 13.2 GB)
+checkpoint: outputs/midterm/kure-m-hard   # git 제외, sha256은 docs/human_test_lock.sha256
+corpus_embeddings: outputs/midterm/emb_m_hard.npy

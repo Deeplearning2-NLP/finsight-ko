@@ -1,0 +1,19 @@
+# bge 재정렬기 미세조정. 값은 scripts/train_reranker_m.py와 outputs/midterm/reranker_meta_bge.json에서 옮김.
+name: bge 재정렬기 미세조정
+script: scripts/train_reranker_m.py
+command: CUDA_VISIBLE_DEVICES=<빈 GPU> .venv/bin/python scripts/train_reranker_m.py --base BAAI/bge-reranker-v2-m3 --tag bge
+commit: df76c9c   # 2026-11-17
+base_model: BAAI/bge-reranker-v2-m3   # 학습 없는 비교 조건("bge 재정렬기 (학습 없음)")은 이 모델 그대로
+train_pairs: data/train/pairs_m1.jsonl   # 같은 4,646쌍
+rows: 16093
+loss: BinaryCrossEntropyLoss
+batch_size: 16
+learning_rate: 2.0e-5
+warmup_ratio: 0.1
+epochs: 1
+steps: 1006
+max_length: 512
+precision: bf16
+seed: 42   # 반복 seed 43, 44 (outputs/midterm/reranker_meta_bge_s43.json, _s44.json)
+rerank_depth: 20
+checkpoint: outputs/midterm/reranker-bge   # git 제외, sha256은 docs/human_test_lock.sha256
