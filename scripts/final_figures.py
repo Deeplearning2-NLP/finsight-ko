@@ -24,7 +24,22 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt  # noqa: E402
 
 plt.rcParams.update({"font.size": 9, "axes.titlesize": 10, "axes.labelsize": 9, "xtick.labelsize": 8.5,
-                     "ytick.labelsize": 8.5, "axes.unicode_minus": False, "axes.spines.top": False, "axes.spines.right": False})
+                     "ytick.labelsize": 8.5, "axes.unicode_minus": True, "axes.spines.top": False, "axes.spines.right": False})
+# 12/8: true minus sign (U+2212) for the report. NanumGothic has no U+2212, so DejaVu Sans is the per-glyph fallback
+# (matplotlib >= 3.6 font fallback); every other character stays NanumGothic.
+plt.rcParams["font.family"] = [plt.rcParams["font.family"][0], "DejaVu Sans"]
+import re  # noqa: E402
+from matplotlib.text import Text  # noqa: E402
+
+_set_text = Text.set_text
+_MINUS = re.compile(r"(?:(?<=^)|(?<=[\s\[(,]))-(?=\d)|(?<= )-(?= )")  # "-1.3", "[-2.2", " - " (subtraction)
+
+
+def _true_minus(self, s):
+    return _set_text(self, _MINUS.sub("\u2212", s) if isinstance(s, str) else s)
+
+
+Text.set_text = _true_minus
 CM = 1 / 2.54
 GREY, BLUE, ORANGE, GREEN, SKY = "#999999", "#0072B2", "#E69F00", "#009E73", "#56B4E9"
 NUM = {}
