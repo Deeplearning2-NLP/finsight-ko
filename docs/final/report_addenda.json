@@ -1,0 +1,2532 @@
+{
+ "note": "post-hoc analyses, 2026-12-15 (updated 12/17); paired bootstrap 1,000, seed 42; headline numbers unchanged",
+ "H1": {
+  "n": 90,
+  "filter_candidates": {
+   "corpus": 34427,
+   "median": 2391.0
+  },
+  "systems": {
+   "Kiwi BM25": {
+    "R@5": 0.07777777777777778,
+    "hits": 7,
+    "MRR@10": 0.04070987654320988,
+    "by_type_R@5": {
+     "단일 수치": [
+      2,
+      20
+     ],
+     "연도 비교": [
+      0,
+      25
+     ],
+     "기업 비교": [
+      1,
+      25
+     ],
+     "서술": [
+      4,
+      20
+     ]
+    }
+   },
+   "Kiwi BM25 + 필터": {
+    "R@5": 0.3,
+    "hits": 27,
+    "MRR@10": 0.1554938271604938,
+    "by_type_R@5": {
+     "단일 수치": [
+      6,
+      20
+     ],
+     "연도 비교": [
+      4,
+      25
+     ],
+     "기업 비교": [
+      5,
+      25
+     ],
+     "서술": [
+      12,
+      20
+     ]
+    }
+   },
+   "공개 KURE dense + 필터": {
+    "R@5": 0.2777777777777778,
+    "hits": 25,
+    "MRR@10": 0.1669885361552028,
+    "by_type_R@5": {
+     "단일 수치": [
+      6,
+      20
+     ],
+     "연도 비교": [
+      5,
+      25
+     ],
+     "기업 비교": [
+      3,
+      25
+     ],
+     "서술": [
+      11,
+      20
+     ]
+    }
+   },
+   "미세조정 KURE dense + 필터": {
+    "R@5": 0.45555555555555555,
+    "hits": 41,
+    "MRR@10": 0.2619929453262787,
+    "by_type_R@5": {
+     "단일 수치": [
+      12,
+      20
+     ],
+     "연도 비교": [
+      10,
+      25
+     ],
+     "기업 비교": [
+      7,
+      25
+     ],
+     "서술": [
+      12,
+      20
+     ]
+    }
+   },
+   "공개 KURE + RRF + 필터": {
+    "R@5": 0.3111111111111111,
+    "hits": 28,
+    "MRR@10": 0.22355820105820107,
+    "by_type_R@5": {
+     "단일 수치": [
+      7,
+      20
+     ],
+     "연도 비교": [
+      6,
+      25
+     ],
+     "기업 비교": [
+      5,
+      25
+     ],
+     "서술": [
+      10,
+      20
+     ]
+    }
+   },
+   "미세조정 KURE + RRF + 필터": {
+    "R@5": 0.4222222222222222,
+    "hits": 38,
+    "MRR@10": 0.2820767195767196,
+    "by_type_R@5": {
+     "단일 수치": [
+      8,
+      20
+     ],
+     "연도 비교": [
+      9,
+      25
+     ],
+     "기업 비교": [
+      9,
+      25
+     ],
+     "서술": [
+      12,
+      20
+     ]
+    }
+   },
+   "+ KLUE-RoBERTa 재정렬기": {
+    "R@5": 0.6333333333333333,
+    "hits": 57,
+    "MRR@10": 0.40795855379188706,
+    "by_type_R@5": {
+     "단일 수치": [
+      15,
+      20
+     ],
+     "연도 비교": [
+      14,
+      25
+     ],
+     "기업 비교": [
+      13,
+      25
+     ],
+     "서술": [
+      15,
+      20
+     ]
+    }
+   }
+  },
+  "paired": [
+   {
+    "a": "Kiwi BM25",
+    "b": "Kiwi BM25 + 필터",
+    "R@5": {
+     "diff": 0.2222222222222222,
+     "ci95": [
+      0.14416666666666667,
+      0.3111111111111111
+     ],
+     "p": 1.9073486328125e-06
+    },
+    "MRR@10": {
+     "diff": 0.11478395061728393,
+     "ci95": [
+      0.076798721340388,
+      0.1562578262786596
+     ]
+    }
+   },
+   {
+    "a": "Kiwi BM25 + 필터",
+    "b": "공개 KURE dense + 필터",
+    "R@5": {
+     "diff": -0.022222222222222223,
+     "ci95": [
+      -0.13333333333333333,
+      0.08888888888888889
+     ],
+     "p": 0.8388197422027588
+    },
+    "MRR@10": {
+     "diff": 0.011494708994708999,
+     "ci95": [
+      -0.05645359347442681,
+      0.08168683862433862
+     ]
+    }
+   },
+   {
+    "a": "Kiwi BM25 + 필터",
+    "b": "미세조정 KURE dense + 필터",
+    "R@5": {
+     "diff": 0.15555555555555556,
+     "ci95": [
+      0.03333333333333333,
+      0.2777777777777778
+     ],
+     "p": 0.028816719655878845
+    },
+    "MRR@10": {
+     "diff": 0.10649911816578483,
+     "ci95": [
+      0.035111331569664894,
+      0.17961574074074074
+     ]
+    }
+   },
+   {
+    "a": "공개 KURE dense + 필터",
+    "b": "미세조정 KURE dense + 필터",
+    "R@5": {
+     "diff": 0.17777777777777778,
+     "ci95": [
+      0.08888888888888889,
+      0.2777777777777778
+     ],
+     "p": 0.0008554458618164062
+    },
+    "MRR@10": {
+     "diff": 0.09500440917107582,
+     "ci95": [
+      0.04035207231040563,
+      0.159328373015873
+     ]
+    }
+   },
+   {
+    "a": "Kiwi BM25 + 필터",
+    "b": "공개 KURE + RRF + 필터",
+    "R@5": {
+     "diff": 0.011111111111111112,
+     "ci95": [
+      -0.07777777777777778,
+      0.1
+     ],
+     "p": 1.0
+    },
+    "MRR@10": {
+     "diff": 0.06806437389770724,
+     "ci95": [
+      0.017530202821869487,
+      0.1243747795414462
+     ]
+    }
+   },
+   {
+    "a": "Kiwi BM25 + 필터",
+    "b": "미세조정 KURE + RRF + 필터",
+    "R@5": {
+     "diff": 0.12222222222222222,
+     "ci95": [
+      0.03333333333333333,
+      0.2111111111111111
+     ],
+     "p": 0.0192108154296875
+    },
+    "MRR@10": {
+     "diff": 0.12658289241622578,
+     "ci95": [
+      0.08404662698412699,
+      0.17524537037037036
+     ]
+    }
+   },
+   {
+    "a": "공개 KURE + RRF + 필터",
+    "b": "미세조정 KURE + RRF + 필터",
+    "R@5": {
+     "diff": 0.1111111111111111,
+     "ci95": [
+      0.03333333333333333,
+      0.18888888888888888
+     ],
+     "p": 0.021270751953125
+    },
+    "MRR@10": {
+     "diff": 0.058518518518518525,
+     "ci95": [
+      0.01111552028218695,
+      0.10366765873015875
+     ]
+    }
+   }
+  ],
+  "top5_location": {
+   "Kiwi BM25": {
+    "chunk_share_gold_company": 0.47333333333333333,
+    "chunk_share_gold_company_year": 0.24888888888888888,
+    "items_no_gold_company_in_top5": 24,
+    "items_no_gold_company_year_in_top5": 33
+   },
+   "Kiwi BM25 + 필터": {
+    "chunk_share_gold_company": 1.0,
+    "chunk_share_gold_company_year": 0.74,
+    "items_no_gold_company_in_top5": 0,
+    "items_no_gold_company_year_in_top5": 1
+   },
+   "미세조정 KURE + RRF + 필터": {
+    "chunk_share_gold_company": 1.0,
+    "chunk_share_gold_company_year": 0.72,
+    "items_no_gold_company_in_top5": 0,
+    "items_no_gold_company_year_in_top5": 1
+   }
+  },
+  "bm25_best_gold_rank": {
+   "median_no_filter": 105.0,
+   "median_filter": 17.5,
+   "gold_in_filter": 90
+  },
+  "relaxed": {
+   "Kiwi BM25": {
+    "missed": 83,
+    "missed_with_same_content": 4,
+    "by_jaccard": 0,
+    "by_answer": 4,
+    "same_company_year": 1,
+    "same_company_other_year": 1,
+    "other_company_only": 2,
+    "R@5": 0.07777777777777778,
+    "R@5_relaxed": 0.12222222222222222,
+    "change": {
+     "diff": 0.044444444444444446,
+     "ci95": [
+      0.011111111111111112,
+      0.08888888888888889
+     ]
+    },
+    "R@5_relaxed_same_company": 0.1,
+    "detail": [
+     {
+      "qid": "human-012",
+      "type": "기업 비교",
+      "jaccard": false,
+      "answer": true,
+      "same_company_year": true,
+      "same_company": true,
+      "chunks": [
+       {
+        "id": "20250313001390_0494",
+        "corp": "기아",
+        "year": 2024,
+        "jaccard": false,
+        "answer": true
+       },
+       {
+        "id": "20240312000909_0518",
+        "corp": "기아",
+        "year": 2023,
+        "jaccard": false,
+        "answer": true
+       }
+      ]
+     },
+     {
+      "qid": "human-020",
+      "type": "기업 비교",
+      "jaccard": false,
+      "answer": true,
+      "same_company_year": false,
+      "same_company": false,
+      "chunks": [
+       {
+        "id": "20230309000734_0462",
+        "corp": "기아",
+        "year": 2022,
+        "jaccard": false,
+        "answer": true
+       }
+      ]
+     },
+     {
+      "qid": "human-043",
+      "type": "연도 비교",
+      "jaccard": false,
+      "answer": true,
+      "same_company_year": false,
+      "same_company": false,
+      "chunks": [
+       {
+        "id": "20250319000665_0581",
+        "corp": "SK하이닉스",
+        "year": 2024,
+        "jaccard": false,
+        "answer": true
+       },
+       {
+        "id": "20240319000684_0621",
+        "corp": "SK하이닉스",
+        "year": 2023,
+        "jaccard": false,
+        "answer": true
+       },
+       {
+        "id": "20230321001209_0401",
+        "corp": "SK하이닉스",
+        "year": 2022,
+        "jaccard": false,
+        "answer": true
+       }
+      ]
+     },
+     {
+      "qid": "human-058",
+      "type": "단일 수치",
+      "jaccard": false,
+      "answer": true,
+      "same_company_year": false,
+      "same_company": true,
+      "chunks": [
+       {
+        "id": "20240328001188_0263",
+        "corp": "HMM",
+        "year": 2023,
+        "jaccard": false,
+        "answer": true
+       }
+      ]
+     }
+    ]
+   },
+   "Kiwi BM25 + 필터": {
+    "missed": 63,
+    "missed_with_same_content": 5,
+    "by_jaccard": 0,
+    "by_answer": 5,
+    "same_company_year": 4,
+    "same_company_other_year": 1,
+    "other_company_only": 0,
+    "R@5": 0.3,
+    "R@5_relaxed": 0.35555555555555557,
+    "change": {
+     "diff": 0.05555555555555555,
+     "ci95": [
+      0.011111111111111112,
+      0.1
+     ]
+    },
+    "R@5_relaxed_same_company": 0.35555555555555557,
+    "detail": [
+     {
+      "qid": "human-009",
+      "type": "기업 비교",
+      "jaccard": false,
+      "answer": true,
+      "same_company_year": true,
+      "same_company": true,
+      "chunks": [
+       {
+        "id": "20250317000684_0114",
+        "corp": "SK텔레콤",
+        "year": 2024,
+        "jaccard": false,
+        "answer": true
+       },
+       {
+        "id": "20250317000684_0112",
+        "corp": "SK텔레콤",
+        "year": 2024,
+        "jaccard": false,
+        "answer": true
+       },
+       {
+        "id": "20250317000684_0104",
+        "corp": "SK텔레콤",
+        "year": 2024,
+        "jaccard": false,
+        "answer": true
+       }
+      ]
+     },
+     {
+      "qid": "human-012",
+      "type": "기업 비교",
+      "jaccard": false,
+      "answer": true,
+      "same_company_year": true,
+      "same_company": true,
+      "chunks": [
+       {
+        "id": "20240312000909_0518",
+        "corp": "기아",
+        "year": 2023,
+        "jaccard": false,
+        "answer": true
+       },
+       {
+        "id": "20250313001390_0494",
+        "corp": "기아",
+        "year": 2024,
+        "jaccard": false,
+        "answer": true
+       }
+      ]
+     },
+     {
+      "qid": "human-058",
+      "type": "단일 수치",
+      "jaccard": false,
+      "answer": true,
+      "same_company_year": false,
+      "same_company": true,
+      "chunks": [
+       {
+        "id": "20240328001188_0263",
+        "corp": "HMM",
+        "year": 2023,
+        "jaccard": false,
+        "answer": true
+       }
+      ]
+     },
+     {
+      "qid": "human-061",
+      "type": "단일 수치",
+      "jaccard": false,
+      "answer": true,
+      "same_company_year": true,
+      "same_company": true,
+      "chunks": [
+       {
+        "id": "20240312000736_0087",
+        "corp": "삼성전자",
+        "year": 2023,
+        "jaccard": false,
+        "answer": true
+       },
+       {
+        "id": "20230307000542_0088",
+        "corp": "삼성전자",
+        "year": 2022,
+        "jaccard": false,
+        "answer": true
+       }
+      ]
+     },
+     {
+      "qid": "human-070",
+      "type": "단일 수치",
+      "jaccard": false,
+      "answer": true,
+      "same_company_year": true,
+      "same_company": true,
+      "chunks": [
+       {
+        "id": "20250314001552_0466",
+        "corp": "국민은행",
+        "year": 2024,
+        "jaccard": false,
+        "answer": true
+       }
+      ]
+     }
+    ]
+   },
+   "공개 KURE + RRF + 필터": {
+    "missed": 62,
+    "missed_with_same_content": 8,
+    "by_jaccard": 0,
+    "by_answer": 8,
+    "same_company_year": 5,
+    "same_company_other_year": 3,
+    "other_company_only": 0,
+    "R@5": 0.3111111111111111,
+    "R@5_relaxed": 0.4,
+    "change": {
+     "diff": 0.08888888888888889,
+     "ci95": [
+      0.03333333333333333,
+      0.14444444444444443
+     ]
+    },
+    "R@5_relaxed_same_company": 0.4,
+    "detail": [
+     {
+      "qid": "human-006",
+      "type": "기업 비교",
+      "jaccard": false,
+      "answer": true,
+      "same_company_year": true,
+      "same_company": true,
+      "chunks": [
+       {
+        "id": "20230525000309_1856",
+        "corp": "한국전력공사",
+        "year": 2022,
+        "jaccard": false,
+        "answer": true
+       }
+      ]
+     },
+     {
+      "qid": "human-009",
+      "type": "기업 비교",
+      "jaccard": false,
+      "answer": true,
+      "same_company_year": true,
+      "same_company": true,
+      "chunks": [
+       {
+        "id": "20250317000684_0114",
+        "corp": "SK텔레콤",
+        "year": 2024,
+        "jaccard": false,
+        "answer": true
+       },
+       {
+        "id": "20250317000684_0112",
+        "corp": "SK텔레콤",
+        "year": 2024,
+        "jaccard": false,
+        "answer": true
+       }
+      ]
+     },
+     {
+      "qid": "human-012",
+      "type": "기업 비교",
+      "jaccard": false,
+      "answer": true,
+      "same_company_year": true,
+      "same_company": true,
+      "chunks": [
+       {
+        "id": "20240312000909_0518",
+        "corp": "기아",
+        "year": 2023,
+        "jaccard": false,
+        "answer": true
+       },
+       {
+        "id": "20250313001390_0494",
+        "corp": "기아",
+        "year": 2024,
+        "jaccard": false,
+        "answer": true
+       }
+      ]
+     },
+     {
+      "qid": "human-025",
+      "type": "기업 비교",
+      "jaccard": false,
+      "answer": true,
+      "same_company_year": false,
+      "same_company": true,
+      "chunks": [
+       {
+        "id": "20230331003960_0327",
+        "corp": "두나무",
+        "year": 2022,
+        "jaccard": false,
+        "answer": true
+       }
+      ]
+     },
+     {
+      "qid": "human-030",
+      "type": "연도 비교",
+      "jaccard": false,
+      "answer": true,
+      "same_company_year": false,
+      "same_company": true,
+      "chunks": [
+       {
+        "id": "20230309000734_0419",
+        "corp": "기아",
+        "year": 2022,
+        "jaccard": false,
+        "answer": true
+       }
+      ]
+     },
+     {
+      "qid": "human-058",
+      "type": "단일 수치",
+      "jaccard": false,
+      "answer": true,
+      "same_company_year": false,
+      "same_company": true,
+      "chunks": [
+       {
+        "id": "20240328001188_0263",
+        "corp": "HMM",
+        "year": 2023,
+        "jaccard": false,
+        "answer": true
+       }
+      ]
+     },
+     {
+      "qid": "human-059",
+      "type": "단일 수치",
+      "jaccard": false,
+      "answer": true,
+      "same_company_year": true,
+      "same_company": true,
+      "chunks": [
+       {
+        "id": "20240329002856_2340",
+        "corp": "한국전력공사",
+        "year": 2023,
+        "jaccard": false,
+        "answer": true
+       }
+      ]
+     },
+     {
+      "qid": "human-061",
+      "type": "단일 수치",
+      "jaccard": false,
+      "answer": true,
+      "same_company_year": true,
+      "same_company": true,
+      "chunks": [
+       {
+        "id": "20240312000736_0087",
+        "corp": "삼성전자",
+        "year": 2023,
+        "jaccard": false,
+        "answer": true
+       },
+       {
+        "id": "20230307000542_0088",
+        "corp": "삼성전자",
+        "year": 2022,
+        "jaccard": false,
+        "answer": true
+       }
+      ]
+     }
+    ]
+   },
+   "미세조정 KURE + RRF + 필터": {
+    "missed": 52,
+    "missed_with_same_content": 13,
+    "by_jaccard": 0,
+    "by_answer": 13,
+    "same_company_year": 10,
+    "same_company_other_year": 3,
+    "other_company_only": 0,
+    "R@5": 0.4222222222222222,
+    "R@5_relaxed": 0.5666666666666667,
+    "change": {
+     "diff": 0.14444444444444443,
+     "ci95": [
+      0.07777777777777778,
+      0.2222222222222222
+     ]
+    },
+    "R@5_relaxed_same_company": 0.5666666666666667,
+    "detail": [
+     {
+      "qid": "human-004",
+      "type": "기업 비교",
+      "jaccard": false,
+      "answer": true,
+      "same_company_year": true,
+      "same_company": true,
+      "chunks": [
+       {
+        "id": "20240313001451_1013",
+        "corp": "현대자동차",
+        "year": 2023,
+        "jaccard": false,
+        "answer": true
+       }
+      ]
+     },
+     {
+      "qid": "human-006",
+      "type": "기업 비교",
+      "jaccard": false,
+      "answer": true,
+      "same_company_year": true,
+      "same_company": true,
+      "chunks": [
+       {
+        "id": "20230525000309_1856",
+        "corp": "한국전력공사",
+        "year": 2022,
+        "jaccard": false,
+        "answer": true
+       },
+       {
+        "id": "20230714000061_0459",
+        "corp": "HMM",
+        "year": 2022,
+        "jaccard": false,
+        "answer": true
+       }
+      ]
+     },
+     {
+      "qid": "human-009",
+      "type": "기업 비교",
+      "jaccard": false,
+      "answer": true,
+      "same_company_year": true,
+      "same_company": true,
+      "chunks": [
+       {
+        "id": "20250317000684_0114",
+        "corp": "SK텔레콤",
+        "year": 2024,
+        "jaccard": false,
+        "answer": true
+       },
+       {
+        "id": "20250317000684_0112",
+        "corp": "SK텔레콤",
+        "year": 2024,
+        "jaccard": false,
+        "answer": true
+       }
+      ]
+     },
+     {
+      "qid": "human-012",
+      "type": "기업 비교",
+      "jaccard": false,
+      "answer": true,
+      "same_company_year": true,
+      "same_company": true,
+      "chunks": [
+       {
+        "id": "20240313001451_0128",
+        "corp": "현대자동차",
+        "year": 2023,
+        "jaccard": false,
+        "answer": true
+       },
+       {
+        "id": "20240312000909_0518",
+        "corp": "기아",
+        "year": 2023,
+        "jaccard": false,
+        "answer": true
+       },
+       {
+        "id": "20240312000909_0086",
+        "corp": "기아",
+        "year": 2023,
+        "jaccard": false,
+        "answer": true
+       },
+       {
+        "id": "20250313001390_0494",
+        "corp": "기아",
+        "year": 2024,
+        "jaccard": false,
+        "answer": true
+       }
+      ]
+     },
+     {
+      "qid": "human-018",
+      "type": "기업 비교",
+      "jaccard": false,
+      "answer": true,
+      "same_company_year": true,
+      "same_company": true,
+      "chunks": [
+       {
+        "id": "20250311001085_0087",
+        "corp": "삼성전자",
+        "year": 2024,
+        "jaccard": false,
+        "answer": true
+       }
+      ]
+     },
+     {
+      "qid": "human-019",
+      "type": "기업 비교",
+      "jaccard": false,
+      "answer": true,
+      "same_company_year": true,
+      "same_company": true,
+      "chunks": [
+       {
+        "id": "20250314001552_0137",
+        "corp": "국민은행",
+        "year": 2024,
+        "jaccard": false,
+        "answer": true
+       }
+      ]
+     },
+     {
+      "qid": "human-030",
+      "type": "연도 비교",
+      "jaccard": false,
+      "answer": true,
+      "same_company_year": true,
+      "same_company": true,
+      "chunks": [
+       {
+        "id": "20240312000909_0532",
+        "corp": "기아",
+        "year": 2023,
+        "jaccard": false,
+        "answer": true
+       },
+       {
+        "id": "20230309000734_0419",
+        "corp": "기아",
+        "year": 2022,
+        "jaccard": false,
+        "answer": true
+       }
+      ]
+     },
+     {
+      "qid": "human-034",
+      "type": "연도 비교",
+      "jaccard": false,
+      "answer": true,
+      "same_company_year": false,
+      "same_company": true,
+      "chunks": [
+       {
+        "id": "20230320000235_0035",
+        "corp": "SK텔레콤",
+        "year": 2022,
+        "jaccard": false,
+        "answer": true
+       },
+       {
+        "id": "20240318000570_0041",
+        "corp": "SK텔레콤",
+        "year": 2023,
+        "jaccard": false,
+        "answer": true
+       }
+      ]
+     },
+     {
+      "qid": "human-038",
+      "type": "연도 비교",
+      "jaccard": false,
+      "answer": true,
+      "same_company_year": true,
+      "same_company": true,
+      "chunks": [
+       {
+        "id": "20250317001029_0119",
+        "corp": "LG전자",
+        "year": 2024,
+        "jaccard": false,
+        "answer": true
+       }
+      ]
+     },
+     {
+      "qid": "human-058",
+      "type": "단일 수치",
+      "jaccard": false,
+      "answer": true,
+      "same_company_year": false,
+      "same_company": true,
+      "chunks": [
+       {
+        "id": "20240328001188_0263",
+        "corp": "HMM",
+        "year": 2023,
+        "jaccard": false,
+        "answer": true
+       }
+      ]
+     },
+     {
+      "qid": "human-059",
+      "type": "단일 수치",
+      "jaccard": false,
+      "answer": true,
+      "same_company_year": true,
+      "same_company": true,
+      "chunks": [
+       {
+        "id": "20240329002856_2340",
+        "corp": "한국전력공사",
+        "year": 2023,
+        "jaccard": false,
+        "answer": true
+       },
+       {
+        "id": "20240329002856_0376",
+        "corp": "한국전력공사",
+        "year": 2023,
+        "jaccard": false,
+        "answer": true
+       }
+      ]
+     },
+     {
+      "qid": "human-061",
+      "type": "단일 수치",
+      "jaccard": false,
+      "answer": true,
+      "same_company_year": true,
+      "same_company": true,
+      "chunks": [
+       {
+        "id": "20230307000542_0088",
+        "corp": "삼성전자",
+        "year": 2022,
+        "jaccard": false,
+        "answer": true
+       },
+       {
+        "id": "20240312000736_0099",
+        "corp": "삼성전자",
+        "year": 2023,
+        "jaccard": false,
+        "answer": true
+       }
+      ]
+     },
+     {
+      "qid": "human-066",
+      "type": "단일 수치",
+      "jaccard": false,
+      "answer": true,
+      "same_company_year": false,
+      "same_company": true,
+      "chunks": [
+       {
+        "id": "20240318000570_0214",
+        "corp": "SK텔레콤",
+        "year": 2023,
+        "jaccard": false,
+        "answer": true
+       }
+      ]
+     }
+    ]
+   },
+   "+ KLUE-RoBERTa 재정렬기": {
+    "missed": 33,
+    "missed_with_same_content": 9,
+    "by_jaccard": 0,
+    "by_answer": 9,
+    "same_company_year": 6,
+    "same_company_other_year": 3,
+    "other_company_only": 0,
+    "R@5": 0.6333333333333333,
+    "R@5_relaxed": 0.7333333333333333,
+    "change": {
+     "diff": 0.1,
+     "ci95": [
+      0.044444444444444446,
+      0.16666666666666666
+     ]
+    },
+    "R@5_relaxed_same_company": 0.7333333333333333,
+    "detail": [
+     {
+      "qid": "human-008",
+      "type": "기업 비교",
+      "jaccard": false,
+      "answer": true,
+      "same_company_year": true,
+      "same_company": true,
+      "chunks": [
+       {
+        "id": "20240814004195_0276",
+        "corp": "국민은행",
+        "year": 2023,
+        "jaccard": false,
+        "answer": true
+       }
+      ]
+     },
+     {
+      "qid": "human-012",
+      "type": "기업 비교",
+      "jaccard": false,
+      "answer": true,
+      "same_company_year": true,
+      "same_company": true,
+      "chunks": [
+       {
+        "id": "20250313001390_0139",
+        "corp": "기아",
+        "year": 2024,
+        "jaccard": false,
+        "answer": true
+       },
+       {
+        "id": "20250313001390_0088",
+        "corp": "기아",
+        "year": 2024,
+        "jaccard": false,
+        "answer": true
+       },
+       {
+        "id": "20240312000909_0086",
+        "corp": "기아",
+        "year": 2023,
+        "jaccard": false,
+        "answer": true
+       },
+       {
+        "id": "20250312001148_0127",
+        "corp": "현대자동차",
+        "year": 2024,
+        "jaccard": false,
+        "answer": true
+       },
+       {
+        "id": "20240313001451_0128",
+        "corp": "현대자동차",
+        "year": 2023,
+        "jaccard": false,
+        "answer": true
+       }
+      ]
+     },
+     {
+      "qid": "human-018",
+      "type": "기업 비교",
+      "jaccard": false,
+      "answer": true,
+      "same_company_year": true,
+      "same_company": true,
+      "chunks": [
+       {
+        "id": "20250311001085_0087",
+        "corp": "삼성전자",
+        "year": 2024,
+        "jaccard": false,
+        "answer": true
+       },
+       {
+        "id": "20250313001390_0030",
+        "corp": "기아",
+        "year": 2024,
+        "jaccard": false,
+        "answer": true
+       }
+      ]
+     },
+     {
+      "qid": "human-041",
+      "type": "연도 비교",
+      "jaccard": false,
+      "answer": true,
+      "same_company_year": false,
+      "same_company": true,
+      "chunks": [
+       {
+        "id": "20250317000684_0092",
+        "corp": "SK텔레콤",
+        "year": 2024,
+        "jaccard": false,
+        "answer": true
+       }
+      ]
+     },
+     {
+      "qid": "human-044",
+      "type": "연도 비교",
+      "jaccard": false,
+      "answer": true,
+      "same_company_year": true,
+      "same_company": true,
+      "chunks": [
+       {
+        "id": "20230316001101_0334",
+        "corp": "국민은행",
+        "year": 2022,
+        "jaccard": false,
+        "answer": true
+       },
+       {
+        "id": "20250314001552_0215",
+        "corp": "국민은행",
+        "year": 2024,
+        "jaccard": false,
+        "answer": true
+       }
+      ]
+     },
+     {
+      "qid": "human-047",
+      "type": "연도 비교",
+      "jaccard": false,
+      "answer": true,
+      "same_company_year": true,
+      "same_company": true,
+      "chunks": [
+       {
+        "id": "20250312001148_0473",
+        "corp": "현대자동차",
+        "year": 2024,
+        "jaccard": false,
+        "answer": true
+       },
+       {
+        "id": "20240313001451_0453",
+        "corp": "현대자동차",
+        "year": 2023,
+        "jaccard": false,
+        "answer": true
+       },
+       {
+        "id": "20250312001148_0126",
+        "corp": "현대자동차",
+        "year": 2024,
+        "jaccard": false,
+        "answer": true
+       },
+       {
+        "id": "20240314001531_0312",
+        "corp": "현대자동차",
+        "year": 2022,
+        "jaccard": false,
+        "answer": true
+       }
+      ]
+     },
+     {
+      "qid": "human-048",
+      "type": "연도 비교",
+      "jaccard": false,
+      "answer": true,
+      "same_company_year": false,
+      "same_company": true,
+      "chunks": [
+       {
+        "id": "20240312000909_0087",
+        "corp": "기아",
+        "year": 2023,
+        "jaccard": false,
+        "answer": true
+       }
+      ]
+     },
+     {
+      "qid": "human-050",
+      "type": "연도 비교",
+      "jaccard": false,
+      "answer": true,
+      "same_company_year": true,
+      "same_company": true,
+      "chunks": [
+       {
+        "id": "20230714000061_0189",
+        "corp": "HMM",
+        "year": 2022,
+        "jaccard": false,
+        "answer": true
+       }
+      ]
+     },
+     {
+      "qid": "human-066",
+      "type": "단일 수치",
+      "jaccard": false,
+      "answer": true,
+      "same_company_year": false,
+      "same_company": true,
+      "chunks": [
+       {
+        "id": "20240318000570_0214",
+        "corp": "SK텔레콤",
+        "year": 2023,
+        "jaccard": false,
+        "answer": true
+       }
+      ]
+     }
+    ]
+   }
+  },
+  "relaxed_items_with_figures": {
+   "numeric_items": 70,
+   "with_searchable_figure": 68
+  },
+  "relaxed_paired": {
+   "미세조정 KURE + RRF + 필터 - 공개 KURE + RRF + 필터": {
+    "diff": 0.16666666666666666,
+    "ci95": [
+     0.07777777777777778,
+     0.25555555555555554
+    ]
+   },
+   "미세조정 KURE + RRF + 필터 - Kiwi BM25": {
+    "diff": 0.4444444444444444,
+    "ci95": [
+     0.3333333333333333,
+     0.5555555555555556
+    ]
+   },
+   "+ KLUE-RoBERTa 재정렬기 - 미세조정 KURE + RRF + 필터": {
+    "diff": 0.16666666666666666,
+    "ci95": [
+     0.0663888888888889,
+     0.2777777777777778
+    ]
+   }
+  },
+  "explanation": {
+   "numeric 70": {
+    "gold": {
+     "chunks": 145,
+     "company_name": 4,
+     "year": 79,
+     "both": 3,
+     "table": 144
+    },
+    "Kiwi BM25": {
+     "top1": {
+      "chunks": 70,
+      "company_name": 28,
+      "year": 55,
+      "both": 22,
+      "table": 65
+     },
+     "top1_general_section": 28,
+     "top1_financial_section": 30
+    },
+    "Kiwi BM25 + 필터": {
+     "top1": {
+      "chunks": 70,
+      "company_name": 41,
+      "year": 58,
+      "both": 35,
+      "table": 63
+     },
+     "top1_general_section": 34,
+     "top1_financial_section": 25
+    },
+    "미세조정 KURE + RRF + 필터": {
+     "top1": {
+      "chunks": 70,
+      "company_name": 36,
+      "year": 56,
+      "both": 32,
+      "table": 65
+     },
+     "top1_general_section": 29,
+     "top1_financial_section": 29
+    }
+   },
+   "narrative 20": {
+    "gold": {
+     "chunks": 39,
+     "company_name": 16,
+     "year": 20,
+     "both": 12,
+     "table": 19
+    },
+    "Kiwi BM25": {
+     "top1": {
+      "chunks": 20,
+      "company_name": 16,
+      "year": 11,
+      "both": 10,
+      "table": 13
+     },
+     "top1_general_section": 8,
+     "top1_financial_section": 6
+    },
+    "Kiwi BM25 + 필터": {
+     "top1": {
+      "chunks": 20,
+      "company_name": 16,
+      "year": 11,
+      "both": 10,
+      "table": 10
+     },
+     "top1_general_section": 5,
+     "top1_financial_section": 5
+    },
+    "미세조정 KURE + RRF + 필터": {
+     "top1": {
+      "chunks": 20,
+      "company_name": 12,
+      "year": 13,
+      "both": 9,
+      "table": 10
+     },
+     "top1_general_section": 3,
+     "top1_financial_section": 4
+    }
+   }
+  }
+ },
+ "H2": {
+  "사람 test 90": {
+   "리랭킹 효과: bge(학습 없음) − 리랭킹 없음": {
+    "n": 90,
+    "R@5_1000": {
+     "diff": 0.022222222222222223,
+     "ci95": [
+      -0.05583333333333331,
+      0.12222222222222222
+     ]
+    },
+    "R@5": {
+     "diff": 0.022222222222222223,
+     "ci95": [
+      -0.05583333333333331,
+      0.12222222222222222
+     ]
+    },
+    "MRR@10": {
+     "diff": 0.0068738977072310406,
+     "ci95": [
+      -0.060843805114638445,
+      0.07473567019400351
+     ]
+    }
+   },
+   "학습 효과: KLUE(학습) − bge(학습 없음)": {
+    "n": 90,
+    "R@5_1000": {
+     "diff": 0.18888888888888888,
+     "ci95": [
+      0.08888888888888889,
+      0.3
+     ]
+    },
+    "R@5": {
+     "diff": 0.18888888888888888,
+     "ci95": [
+      0.08888888888888889,
+      0.3
+     ]
+    },
+    "MRR@10": {
+     "diff": 0.11900793650793651,
+     "ci95": [
+      0.04848324514991181,
+      0.19223070987654323
+     ]
+    }
+   },
+   "학습 효과: bge 파인튜닝 − bge(학습 없음)": {
+    "n": 90,
+    "R@5_1000": {
+     "diff": 0.17777777777777778,
+     "ci95": [
+      0.07777777777777778,
+      0.26666666666666666
+     ]
+    },
+    "R@5": {
+     "diff": 0.17777777777777778,
+     "ci95": [
+      0.07777777777777778,
+      0.26666666666666666
+     ]
+    },
+    "MRR@10": {
+     "diff": 0.10166225749559084,
+     "ci95": [
+      0.01882638888888889,
+      0.18957638888888886
+     ]
+    }
+   }
+  },
+  "자체 test 134": {
+   "리랭킹 효과: bge(학습 없음) − 리랭킹 없음": {
+    "n": 134,
+    "R@5_1000": {
+     "diff": 0.0,
+     "ci95": [
+      -0.08208955223880597,
+      0.08208955223880597
+     ]
+    },
+    "R@5": {
+     "diff": 0.0,
+     "ci95": [
+      -0.08208955223880597,
+      0.08208955223880597
+     ]
+    },
+    "MRR@10": {
+     "diff": 0.02230217957829898,
+     "ci95": [
+      -0.032476012793176974,
+      0.08042740168206583
+     ]
+    }
+   },
+   "학습 효과: KLUE(학습) − bge(학습 없음)": {
+    "n": 134,
+    "R@5_1000": {
+     "diff": 0.11940298507462686,
+     "ci95": [
+      0.03731343283582089,
+      0.20149253731343283
+     ]
+    },
+    "R@5": {
+     "diff": 0.11940298507462686,
+     "ci95": [
+      0.03731343283582089,
+      0.20149253731343283
+     ]
+    },
+    "MRR@10": {
+     "diff": 0.08118929163705282,
+     "ci95": [
+      0.013344216417910445,
+      0.14493166607438995
+     ]
+    }
+   },
+   "학습 효과: bge 파인튜닝 − bge(학습 없음)": {
+    "n": 134,
+    "R@5_1000": {
+     "diff": 0.20149253731343283,
+     "ci95": [
+      0.11940298507462686,
+      0.27611940298507465
+     ]
+    },
+    "R@5": {
+     "diff": 0.20149253731343283,
+     "ci95": [
+      0.11940298507462686,
+      0.27611940298507465
+     ]
+    },
+    "MRR@10": {
+     "diff": 0.18931828950485666,
+     "ci95": [
+      0.12409885098317934,
+      0.24755878346363422
+     ]
+    }
+   }
+  },
+  "FinDartBench test 1,947": {
+   "리랭킹 효과: bge(학습 없음) − 리랭킹 없음": {
+    "n": 1947,
+    "R@5_1000": {
+     "diff": 0.04468412942989214,
+     "ci95": [
+      0.02009226622772747,
+      0.07254709864009347
+     ]
+    },
+    "R@5": {
+     "diff": 0.04468412942989214,
+     "ci95": [
+      0.02009226622772747,
+      0.07254709864009347
+     ]
+    },
+    "MRR@10": {
+     "diff": 0.055865963916811374,
+     "ci95": [
+      0.031634689243708804,
+      0.0821454103152933
+     ]
+    }
+   },
+   "학습 효과: KLUE(학습) − bge(학습 없음)": {
+    "n": 1947,
+    "R@5_1000": {
+     "diff": -0.015921931176168466,
+     "ci95": [
+      -0.040408113646673315,
+      0.00667893432723941
+     ]
+    },
+    "R@5": {
+     "diff": -0.015921931176168466,
+     "ci95": [
+      -0.040408113646673315,
+      0.00667893432723941
+     ]
+    },
+    "MRR@10": {
+     "diff": -0.02961413978363131,
+     "ci95": [
+      -0.05703415069125382,
+      -0.003794611653784581
+     ]
+    }
+   },
+   "학습 효과: bge 파인튜닝 − bge(학습 없음)": {
+    "n": 1947,
+    "R@5_1000": {
+     "diff": -0.0030816640986132513,
+     "ci95": [
+      -0.025136813640722414,
+      0.01702949862406872
+     ]
+    },
+    "R@5": {
+     "diff": -0.0030816640986132513,
+     "ci95": [
+      -0.025136813640722414,
+      0.01702949862406872
+     ]
+    },
+    "MRR@10": {
+     "diff": -0.009193835041292672,
+     "ci95": [
+      -0.0337393766705272,
+      0.013390569061313027
+     ]
+    }
+   }
+  }
+ },
+ "H3": {
+  "pool": 43,
+  "n": 20,
+  "seed": 42,
+  "counts": {
+   "① 행": 1,
+   "② 열": 2,
+   "③ 연결/별도": 1,
+   "④ 단위": 3,
+   "⑤ 계산": 1,
+   "⑥ 답 거부": 12,
+   "⑦ 기타": 0
+  },
+  "refusal_with_figures": 8,
+  "refusal_without_figures": 4,
+  "refusal_by_type": {
+   "단일 수치": 1,
+   "연도 비교": 0,
+   "기업 비교": 11,
+   "서술": 0,
+   "답 없음": 0
+  },
+  "opendart_correct": 8,
+  "pool43_refused": 26,
+  "pool43_opendart_correct": 21,
+  "rows": [
+   {
+    "qid": "human-001",
+    "type": "기업 비교",
+    "question": "2024년 삼성전자랑 LG전자 중 연결 매출이 더 큰 곳은 어디고, 차이는 얼마야?",
+    "answer": "삼성전자가 213,142,721,000,000원 더 크다. 삼성전자 300,870,903,000,000원, LG전자 87,728,182,000,000원.",
+    "rag_answer": "제공된 보고서에서는 삼성전자와 LG전자의 구체적인 연결 매출 정보가 명시되어 있지 않으며, 비교 가능한 데이터가 부족합니다. 따라서 두 회사의 연결 매출 규모와 그 차이를 정확히 비교할 수 없습니다.",
+    "rag_key": null,
+    "label": "⑥ 답 거부",
+    "figures_in_context": true,
+    "evidence": "두 회사 매출액 행(300,870,903 / 87,728,182백만원)이 모두 있는데 정보가 없다고 답함",
+    "opendart_correct": false
+   },
+   {
+    "qid": "human-002",
+    "type": "기업 비교",
+    "question": "2022년 현대자동차와 기아의 연결 영업이익 차이는 얼마인가? 현대자동차에서 기아를 뺀 금액으로 답하라.",
+    "answer": "현대자동차−기아: 2,586,649,000,000원",
+    "rag_answer": "제공된 보고서에서 현대자동차와 기아의 개별 영업이익 금액이 명시적으로 구분되어 있지 않아 정확한 차이를 계산할 수 없습니다. 따라서 현대자동차의 영업이익에서 기아의 영업이익을 뺀 차이를 구할 수 없습니다.",
+    "rag_key": null,
+    "label": "⑥ 답 거부",
+    "figures_in_context": true,
+    "evidence": "영업이익 행(9,819,769 / 7,233,120)이 모두 있는데 구분되어 있지 않다고 답함",
+    "opendart_correct": true
+   },
+   {
+    "qid": "human-003",
+    "type": "기업 비교",
+    "question": "2023년 말 삼성전자와 SK하이닉스의 연결 자산총계를 비교해 주세요. 어느 회사가 얼마나 더 큰가요?",
+    "answer": "삼성전자가 더 크며, 차이는 355,575,815,000,000원",
+    "rag_answer": "제공된 보고서는 삼성전자와 SK하이닉스의 자산총계를 직접 비교할 수 있는 정보를 포함하고 있지 않습니다. 보고서는 SK주식회사의 자산총계만을 제시하고 있습니다. 따라서 삼성전자와 SK하이닉스의 자산총계를 비교하는 것은 불가능합니다.",
+    "rag_key": null,
+    "label": "⑥ 답 거부",
+    "figures_in_context": false,
+    "evidence": "삼성전자 자산총계만 있고 SK하이닉스 자산총계는 문맥에 없음",
+    "opendart_correct": false
+   },
+   {
+    "qid": "human-008",
+    "type": "기업 비교",
+    "question": "2023년 말 국민은행과 현대자동차의 연결 자산총계 차이는 얼마인가? 국민은행에서 현대자동차를 빼서 계산하라.",
+    "answer": "국민은행 − 현대자동차 = 247,549,498,000,000원. (국민은행 530,012,853,000,000원, 현대자동차 282,463,355,000,000원)",
+    "rag_answer": "제공된 문서에는 국민은행과 현대자동차의 자산총계 정보가 각각 분리되어 있어 직접적인 비교가 불가능합니다. 따라서 국민은행과 현대자동차의 연결 자산총계 차이를 계산할 수 없습니다.",
+    "rag_key": null,
+    "label": "⑥ 답 거부",
+    "figures_in_context": true,
+    "evidence": "국민은행 530,012,853, 현대자동차 282,463,355(2024 보고서 전기 열)가 있는데 비교 불가라고 답함",
+    "opendart_correct": true
+   },
+   {
+    "qid": "human-009",
+    "type": "기업 비교",
+    "question": "2024년 두나무와 SK텔레콤 중 연결 당기순이익이 더 큰 회사는 어디인가요? 지배기업 소유주 귀속분이 아닌 전체 순이익으로 비교해 주세요.",
+    "answer": "SK텔레콤이 더 크다. SK텔레콤 1,387,095,000,000원, 두나무 983,762,224,616원.",
+    "rag_answer": "제공된 보고서에서 두나무와 SK텔레콤의 연결 당기순이익을 직접 비교할 수 있는 정보가 부족합니다. 각 회사의 당기순이익 데이터는 별도로 제공되었으며, 연결 당기순이익에 대한 통합적인 비교가 불가능합니다. 따라서 두 회사 중 연결 당기순이익이 더 큰 회사를 특정할 수 없습니다.",
+    "rag_key": null,
+    "label": "⑥ 답 거부",
+    "figures_in_context": true,
+    "evidence": "SK텔레콤 1,387,095백만원, 두나무 983,762,224,616원이 모두 있는데 비교 정보 부족이라고 답함",
+    "opendart_correct": false
+   },
+   {
+    "qid": "human-010",
+    "type": "기업 비교",
+    "question": "2024년 말 삼성전자랑 하이닉스의 연결 현금및현금성자산은 각각 얼마야? 단기금융상품은 빼고.",
+    "answer": "삼성전자 53,705,579,000,000원; SK하이닉스 11,205,117,000,000원.",
+    "rag_answer": "제공된 보고서에는 삼성전자와 하이닉스의 개별 현금 및 현금성 자산 정보가 포함되어 있지 않으며, 연결 재무제표 내에서도 특정 기업별 구분이 명시되지 않았습니다. 따라서 2024년 말 삼성전자와 하이닉스의 연결 현금 및 현금성 자산 금액을 정확히 파악할 수 없습니다.",
+    "rag_key": null,
+    "label": "⑥ 답 거부",
+    "figures_in_context": true,
+    "evidence": "현금및현금성자산 행이 두 회사 모두 있는데 없다고 답함",
+    "opendart_correct": true
+   },
+   {
+    "qid": "human-011",
+    "type": "기업 비교",
+    "question": "2022년 LG전자와 삼성전자의 사업보고서상 연구개발비용 총액을 비교하라. 두 회사 중 더 큰 곳과 그 금액 차이는?",
+    "answer": "삼성전자가 20,892,202,000,000원 더 크다. 삼성전자 24,929,171,000,000원, LG전자 4,036,969,000,000원.",
+    "rag_answer": "제공된 보고서는 LG전자와 삼성전자의 연구개발비용을 각각 비교할 수 있는 정보를 포함하고 있지 않습니다. 따라서 두 회사의 2022년 연구개발비용 총액을 비교하거나 금액 차이를 산출할 수 없습니다.",
+    "rag_key": null,
+    "label": "⑥ 답 거부",
+    "figures_in_context": false,
+    "evidence": "삼성전자 24,929,171만 있고 LG전자 연구개발비 총액은 문맥에 없음",
+    "opendart_correct": false
+   },
+   {
+    "qid": "human-019",
+    "type": "기업 비교",
+    "question": "2024년 말 국민은행과 한전의 연결 부채총계는 각각 얼마야? KB금융 전체 말고 국민은행으로 봐줘.",
+    "answer": "국민은행 524,859,860,000,000원, 한국전력공사 205,444,962,000,000원.",
+    "rag_answer": "제공된 보고서에는 국민은행과 한전의 개별 부채총계 정보가 명시적으로 기재되어 있지 않으며, 연결 부채총계 정보만 제공되어 있습니다. 따라서 국민은행의 2024년 말 연결 부채총계를 정확히 파악할 수 없습니다.",
+    "rag_key": null,
+    "label": "⑥ 답 거부",
+    "figures_in_context": true,
+    "evidence": "부채총계 524,859,860 / 205,444,962가 모두 있는데 명시되지 않았다고 답함",
+    "opendart_correct": false
+   },
+   {
+    "qid": "human-022",
+    "type": "기업 비교",
+    "question": "2023년 삼성전자와 LG전자 중 보통주 1주당 연간 현금배당금을 더 많이 준 회사는 어디야? 중간배당까지 합쳐서.",
+    "answer": "삼성전자가 더 크다. 삼성전자 1주당 1,444원, LG전자 1주당 800원.",
+    "rag_answer": "제공된 보고서에서 삼성전자와 LG전자의 2023년(제56기) 보통주 1주당 연간 현금배당금 정보만 확인 가능하며, LG전자의 주당 현금배당금은 1,446원, 삼성전자의 해당 정보는 문서에 명시되어 있지 않습니다. 따라서 정확한 비교는 불가능합니다.",
+    "rag_key": null,
+    "label": "⑥ 답 거부",
+    "figures_in_context": true,
+    "evidence": "삼성전자 1,444원, LG전자 800원(2024 보고서 전기 열)이 있는데 불가하다고 답함. 삼성전자의 1,446원을 LG전자 값으로 읽음",
+    "opendart_correct": false
+   },
+   {
+    "qid": "human-023",
+    "type": "기업 비교",
+    "question": "2024년 삼성전자와 SK하이닉스의 연결 매출원가 차이는 얼마인가? 삼성전자에서 SK하이닉스를 뺀 금액으로 답하라.",
+    "answer": "삼성전자 − SK하이닉스 = 152,197,454,000,000원. (삼성전자 186,562,268,000,000원, SK하이닉스 34,364,814,000,000원)",
+    "rag_answer": "제공된 보고서에는 삼성전자와 SK하이닉스의 개별 매출원가 정보가 포함되어 있지 않아 두 회사의 매출원가 차이를 계산할 수 없습니다.",
+    "rag_key": null,
+    "label": "⑥ 답 거부",
+    "figures_in_context": false,
+    "evidence": "삼성전자 매출원가만 있고 SK하이닉스 매출원가는 문맥에 없음",
+    "opendart_correct": true
+   },
+   {
+    "qid": "human-024",
+    "type": "기업 비교",
+    "question": "2022년 말 현대자동차와 기아의 본사 법인 직원 수는 각각 몇 명이었나요? 사업보고서 직원 현황의 합계 기준으로 알려 주세요.",
+    "answer": "현대자동차 72,689명, 기아 35,847명.",
+    "rag_answer": "보고서에서 제공된 직원 현황 데이터는 사업부문별 직원 수를 보여주지만, 현대자동차와 기아의 본사 법인 직원 수만을 구분하여 명시적으로 제공하지 않습니다. 따라서 각 회사의 본사 법인 직원 수를 정확히 합산하여 제공하는 것은 불가능합니다.",
+    "rag_key": null,
+    "label": "⑥ 답 거부",
+    "figures_in_context": false,
+    "evidence": "현대자동차 합계 72,689명은 있으나 기아 청크는 표 머리글만 있어 35,847명이 문맥에 없음",
+    "opendart_correct": true
+   },
+   {
+    "qid": "human-028",
+    "type": "연도 비교",
+    "question": "삼성전자 연결 영업이익이 2023년에서 2024년으로 가면서 얼마나 늘거나 줄었어? 금액으로 알려줘.",
+    "answer": "26,158,985,000,000원 증가",
+    "rag_answer": "삼성전자의 연결 영업이익은 2023년 6,566,976백만원에서 2024년 32,725,961백만원으로 증가하였으며, 증가 금액은 26,159,985백만원입니다.",
+    "rag_key": 26159985.0,
+    "label": "④ 단위",
+    "figures_in_context": true,
+    "evidence": "행·열·뺄셈 방향은 맞음. key_value를 백만원 단위 그대로 26,159,985로 적음(뺄셈도 1,000백만원 어긋남)",
+    "opendart_correct": true
+   },
+   {
+    "qid": "human-044",
+    "type": "연도 비교",
+    "question": "국민은행의 연결 상각후원가 측정 대출채권 장부금액(대손충당금 차감 후)은 2022년 말과 2023년 말에 각각 얼마인가?",
+    "answer": "2022년 말 374,671,976,000,000원, 2023년 말 385,404,070,000,000원.",
+    "rag_answer": "국민은행의 연결 상각후원가 측정 대출채권 장부금액(대손충당금 차감 후)은 2022년 말에 374,671,976백만원(약 37조 4,672억원), 2023년 말에 374,671,976백만원(약 37조 4,672억원)으로 동일합니다.",
+    "rag_key": 374671976.0,
+    "label": "② 열",
+    "figures_in_context": true,
+    "evidence": "2023년 말 385,404,070 대신 2022년 말 374,671,976을 두 해 모두에 적음",
+    "opendart_correct": false
+   },
+   {
+    "qid": "human-051",
+    "type": "단일 수치",
+    "question": "삼성전자의 2024년 사업보고서에 나온 연구개발비용 총액은 얼마인가요?",
+    "answer": "35조 215억원.",
+    "rag_answer": "삼성전자의 2024년 연구개발비용 총액은 35조 2,150억원입니다.",
+    "rag_key": 352150000000.0,
+    "label": "④ 단위",
+    "figures_in_context": true,
+    "evidence": "35,021,531백만원을 35조 2,150억원으로 잘못 환산(정답 35조 215억원)",
+    "opendart_correct": false
+   },
+   {
+    "qid": "human-054",
+    "type": "단일 수치",
+    "question": "기아의 2022년 보통주 1주당 연간 현금배당금은 얼마였나요? 중간배당이 있으면 포함해 주세요.",
+    "answer": "3,500원",
+    "rag_answer": "문서에서 2022년(제80기) 보통주 1주당 연간 현금배당금은 5,600원으로 표시되어 있습니다. 중간배당에 대한 정보는 제공되지 않았습니다.",
+    "rag_key": 5600.0,
+    "label": "② 열",
+    "figures_in_context": true,
+    "evidence": "2022년 3,500원 대신 2023년 보고서 당기 열의 5,600원을 고름",
+    "opendart_correct": false
+   },
+   {
+    "qid": "human-057",
+    "type": "단일 수치",
+    "question": "2022년 말 국민은행의 연결 자산총계는 얼마인가요? KB금융지주 전체 자산은 제외해 주세요.",
+    "answer": "국민은행 2022년 말 연결 자산총계 517,769,512,000,000원.",
+    "rag_answer": "2022년 말 국민은행의 연결 자산총계는 500,343,475 백만원으로, 원화로는 500,343,475,000,000원입니다.",
+    "rag_key": 500343475000000.0,
+    "label": "③ 연결/별도",
+    "figures_in_context": true,
+    "evidence": "요약 별도재무정보의 자산총계 500,343,475를 고름. 연결은 517,769,512",
+    "opendart_correct": false
+   },
+   {
+    "qid": "human-059",
+    "type": "단일 수치",
+    "question": "한국전력공사의 2023년 말 연결 재고자산 장부금액은 얼마인가?",
+    "answer": "8,875,615,000,000원.",
+    "rag_answer": "한국전력공사의 2023년 말 연결 재고자산 장부금액은 29,536,215 백만원으로, 원 단위로 환산하면 2,953,621,500,000원입니다.",
+    "rag_key": 2953621500000.0,
+    "label": "① 행",
+    "figures_in_context": true,
+    "evidence": "재고자산 행(8,875,615) 대신 유동자산 행(29,536,215)을 고름. 원 환산도 10배 틀림",
+    "opendart_correct": true
+   },
+   {
+    "qid": "human-067",
+    "type": "단일 수치",
+    "question": "한전 2024년 연결 재무제표의 금융비용은 얼마야?",
+    "answer": "2024년 연결 금융비용 7,535,228,000,000원.",
+    "rag_answer": "한전 2024년 연결 재무제표의 금융비용은 금융수익에서 금융원가와 기타 금융비용을 차감한 값으로 계산됩니다. 제공된 데이터에 따르면 금융수익은 3,448,177백만원, 금융원가는 7,535,228백만원, 기타금융비용은 4,177백만원입니다. 따라서 금융비용은 7,535,228 + 4,177 - 3,448,177 = 4,264,228 백만원으로, 원 단위로 환산하면 4,264,228,000,000원입니다.",
+    "rag_key": 4264228000000.0,
+    "label": "⑤ 계산",
+    "figures_in_context": true,
+    "evidence": "금융원가 7,535,228을 찾고도 기타금융비용을 더하고 금융수익을 빼는 불필요한 계산을 함",
+    "opendart_correct": false
+   },
+   {
+    "qid": "human-068",
+    "type": "단일 수치",
+    "question": "HMM의 2023년 연결 기본주당이익은 얼마인가? 희석주당이익과 구분하라.",
+    "answer": "2023년 연결 기본주당이익 1,667원.",
+    "rag_answer": "HMM의 2023년 연결 기본주당이익은 1,667,000원이며, 희석주당이익은 924,000원입니다.",
+    "rag_key": 1667000.0,
+    "label": "④ 단위",
+    "figures_in_context": true,
+    "evidence": "기본주당이익 1,667원을 1,667,000원으로 1,000배 환산함",
+    "opendart_correct": false
+   },
+   {
+    "qid": "human-069",
+    "type": "단일 수치",
+    "question": "두나무의 2023년 말 연결 자본총계는 얼마인가요?",
+    "answer": "3,968,960,687,722원.",
+    "rag_answer": "2023년 말 연결 자본총계는 보고서에서 확인할 수 없음",
+    "rag_key": null,
+    "label": "⑥ 답 거부",
+    "figures_in_context": true,
+    "evidence": "자본총계 행(3,968,960,687,722원)이 있는데 확인할 수 없다고 답함",
+    "opendart_correct": true
+   }
+  ]
+ },
+ "H4": {
+  "meta": {
+   "r1": {
+    "run": "r1",
+    "vllm": "0.31.0",
+    "torch": "2.13.0+cu130",
+    "gpu": "NVIDIA GeForce RTX 4090",
+    "sampling": "SamplingParams(n=1, presence_penalty=0.0, frequency_penalty=0.0, repetition_penalty=1.0, temperature=0.0, watermarking=True, top_p=1.0, top_k=0, min_p=0.0, seed=None, stop=[], stop_token_ids=[], bad_words=[], thinking_token_budget=None, include_stop_str_in_output=False, ignore_eos=False, max_tokens=512, min_tokens=0, logprobs=None, prompt_logprobs=None, skip_special_tokens=True, spaces_between_special_tokens=True, structured_outputs=None, extra_args=None)"
+   },
+   "r2": {
+    "run": "r2",
+    "vllm": "0.31.0",
+    "torch": "2.13.0+cu130",
+    "gpu": "NVIDIA GeForce RTX 4090",
+    "sampling": "SamplingParams(n=1, presence_penalty=0.0, frequency_penalty=0.0, repetition_penalty=1.0, temperature=0.0, watermarking=True, top_p=1.0, top_k=0, min_p=0.0, seed=None, stop=[], stop_token_ids=[], bad_words=[], thinking_token_budget=None, include_stop_str_in_output=False, ignore_eos=False, max_tokens=512, min_tokens=0, logprobs=None, prompt_logprobs=None, skip_special_tokens=True, spaces_between_special_tokens=True, structured_outputs=None, extra_args=None)"
+   },
+   "r3": {
+    "run": "r3",
+    "vllm": "0.31.0",
+    "torch": "2.13.0+cu130",
+    "gpu": "NVIDIA GeForce RTX 4090",
+    "sampling": "SamplingParams(n=1, presence_penalty=0.0, frequency_penalty=0.0, repetition_penalty=1.0, temperature=0.0, watermarking=True, top_p=1.0, top_k=0, min_p=0.0, seed=None, stop=[], stop_token_ids=[], bad_words=[], thinking_token_budget=None, include_stop_str_in_output=False, ignore_eos=False, max_tokens=512, min_tokens=0, logprobs=None, prompt_logprobs=None, skip_special_tokens=True, spaces_between_special_tokens=True, structured_outputs=None, extra_args=None)"
+   },
+   "shuffle": {
+    "run": "shuffle",
+    "vllm": "0.31.0",
+    "torch": "2.13.0+cu130",
+    "gpu": "NVIDIA GeForce RTX 4090",
+    "sampling": "SamplingParams(n=1, presence_penalty=0.0, frequency_penalty=0.0, repetition_penalty=1.0, temperature=0.0, watermarking=True, top_p=1.0, top_k=0, min_p=0.0, seed=None, stop=[], stop_token_ids=[], bad_words=[], thinking_token_budget=None, include_stop_str_in_output=False, ignore_eos=False, max_tokens=512, min_tokens=0, logprobs=None, prompt_logprobs=None, skip_special_tokens=True, spaces_between_special_tokens=True, structured_outputs=None, extra_args=None)"
+   },
+   "single": {
+    "run": "single",
+    "vllm": "0.31.0",
+    "torch": "2.13.0+cu130",
+    "gpu": "NVIDIA GeForce RTX 4090",
+    "sampling": "SamplingParams(n=1, presence_penalty=0.0, frequency_penalty=0.0, repetition_penalty=1.0, temperature=0.0, watermarking=True, top_p=1.0, top_k=0, min_p=0.0, seed=None, stop=[], stop_token_ids=[], bad_words=[], thinking_token_budget=None, include_stop_str_in_output=False, ignore_eos=False, max_tokens=512, min_tokens=0, logprobs=None, prompt_logprobs=None, skip_special_tokens=True, spaces_between_special_tokens=True, structured_outputs=None, extra_args=None)"
+   }
+  },
+  "n": 70,
+  "RAG": {
+   "same_text_3": 70,
+   "same_correct_3": 70,
+   "correct": {
+    "12/6": 8,
+    "r1": 8,
+    "r2": 8,
+    "r3": 8,
+    "shuffle": 9,
+    "single": 9
+   },
+   "same_text_vs_r1": {
+    "12/6": 70,
+    "r2": 70,
+    "r3": 70,
+    "shuffle": 45,
+    "single": 44
+   },
+   "same_correct_vs_r1": {
+    "12/6": 70,
+    "r2": 70,
+    "r3": 70,
+    "shuffle": 69,
+    "single": 69
+   },
+   "same_text_all": 39,
+   "same_correct_all": 69,
+   "changed_correct_items": {
+    "human-047": {
+     "12/6": false,
+     "r1": false,
+     "r2": false,
+     "r3": false,
+     "shuffle": true,
+     "single": true
+    }
+   },
+   "tool_used": {
+    "12/6": 46,
+    "r1": 46,
+    "r2": 46,
+    "r3": 46,
+    "shuffle": 45,
+    "single": 46
+   }
+  },
+  "RAG + OpenDART": {
+   "same_text_3": 65,
+   "same_correct_3": 69,
+   "correct": {
+    "12/6": 38,
+    "r1": 38,
+    "r2": 39,
+    "r3": 38,
+    "shuffle": 39,
+    "single": 38
+   },
+   "same_text_vs_r1": {
+    "12/6": 70,
+    "r2": 65,
+    "r3": 70,
+    "shuffle": 56,
+    "single": 55
+   },
+   "same_correct_vs_r1": {
+    "12/6": 70,
+    "r2": 69,
+    "r3": 70,
+    "shuffle": 69,
+    "single": 70
+   },
+   "same_text_all": 53,
+   "same_correct_all": 69,
+   "changed_correct_items": {
+    "human-061": {
+     "12/6": false,
+     "r1": false,
+     "r2": true,
+     "r3": false,
+     "shuffle": true,
+     "single": false
+    }
+   },
+   "tool_used": {
+    "12/6": 46,
+    "r1": 46,
+    "r2": 46,
+    "r3": 46,
+    "shuffle": 45,
+    "single": 46
+   }
+  },
+  "after_fix_12_15": {
+   "n": 70,
+   "correct": {
+    "RAG": 8,
+    "RAG + OpenDART": 39
+   },
+   "correct_12_6": {
+    "RAG": 8,
+    "RAG + OpenDART": 38
+   },
+   "diff": 0.44285714285714284,
+   "ci95": [
+    0.32857142857142857,
+    0.5571428571428572
+   ],
+   "changed_items": {
+    "human-061": [
+     false,
+     true
+    ]
+   },
+   "lookup_used": 45,
+   "lookup_changed": {
+    "human-035": [
+     "503422764.0",
+     "None"
+    ],
+    "human-061": [
+     "914634000000.0",
+     "55654077000000.0"
+    ]
+   },
+   "unanswerable_lookup": 0
+  },
+  "hash_seed_check_20": {
+   "human-061": {
+    "wrong_account": 15,
+    "correct_account": 5
+   },
+   "human-035": {
+    "wrong_account": 10,
+    "no_lookup": 10
+   }
+  }
+ },
+ "H5": {
+  "retrieval": {
+   "단일 수치": {
+    "n": 20,
+    "공개 KURE + 필터 (RRF)": 7,
+    "파인튜닝 KURE + 필터 (RRF)": 8,
+    "+ KLUE 리랭커": 15,
+    "파인튜닝 - 공개": {
+     "diff": 0.05,
+     "ci95": [
+      0.0,
+      0.15
+     ]
+    },
+    "KLUE - 파인튜닝": {
+     "diff": 0.35,
+     "ci95": [
+      0.1,
+      0.6
+     ]
+    }
+   },
+   "연도 비교": {
+    "n": 25,
+    "공개 KURE + 필터 (RRF)": 6,
+    "파인튜닝 KURE + 필터 (RRF)": 9,
+    "+ KLUE 리랭커": 14,
+    "파인튜닝 - 공개": {
+     "diff": 0.12,
+     "ci95": [
+      0.0,
+      0.28
+     ]
+    },
+    "KLUE - 파인튜닝": {
+     "diff": 0.2,
+     "ci95": [
+      0.0,
+      0.4
+     ]
+    }
+   },
+   "기업 비교": {
+    "n": 25,
+    "공개 KURE + 필터 (RRF)": 5,
+    "파인튜닝 KURE + 필터 (RRF)": 9,
+    "+ KLUE 리랭커": 13,
+    "파인튜닝 - 공개": {
+     "diff": 0.16,
+     "ci95": [
+      0.04,
+      0.32
+     ]
+    },
+    "KLUE - 파인튜닝": {
+     "diff": 0.16,
+     "ci95": [
+      0.04,
+      0.32
+     ]
+    }
+   },
+   "서술": {
+    "n": 20,
+    "공개 KURE + 필터 (RRF)": 10,
+    "파인튜닝 KURE + 필터 (RRF)": 12,
+    "+ KLUE 리랭커": 15,
+    "파인튜닝 - 공개": {
+     "diff": 0.1,
+     "ci95": [
+      -0.2,
+      0.4
+     ]
+    },
+    "KLUE - 파인튜닝": {
+     "diff": 0.15,
+     "ci95": [
+      -0.15,
+      0.4012499999999989
+     ]
+    }
+   },
+   "전체": {
+    "n": 90,
+    "공개 KURE + 필터 (RRF)": 28,
+    "파인튜닝 KURE + 필터 (RRF)": 38,
+    "+ KLUE 리랭커": 57,
+    "파인튜닝 - 공개": {
+     "diff": 0.1111111111111111,
+     "ci95": [
+      0.03333333333333333,
+      0.18888888888888888
+     ]
+    },
+    "KLUE - 파인튜닝": {
+     "diff": 0.2111111111111111,
+     "ci95": [
+      0.1,
+      0.32222222222222224
+     ]
+    }
+   }
+  },
+  "numeric": {
+   "단일 수치": {
+    "n": 20,
+    "LLM 단독": 0,
+    "RAG": 5,
+    "RAG + OpenDART": 12,
+    "lookup_used": 12,
+    "correct_when_lookup_used": 11,
+    "RAG+OpenDART - RAG": {
+     "diff": 0.35,
+     "ci95": [
+      0.1,
+      0.6
+     ]
+    }
+   },
+   "연도 비교": {
+    "n": 25,
+    "LLM 단독": 0,
+    "RAG": 3,
+    "RAG + OpenDART": 15,
+    "lookup_used": 20,
+    "correct_when_lookup_used": 13,
+    "RAG+OpenDART - RAG": {
+     "diff": 0.48,
+     "ci95": [
+      0.28,
+      0.68
+     ]
+    }
+   },
+   "기업 비교": {
+    "n": 25,
+    "LLM 단독": 0,
+    "RAG": 0,
+    "RAG + OpenDART": 11,
+    "lookup_used": 14,
+    "correct_when_lookup_used": 11,
+    "RAG+OpenDART - RAG": {
+     "diff": 0.44,
+     "ci95": [
+      0.28,
+      0.64
+     ]
+    }
+   },
+   "전체": {
+    "n": 70,
+    "LLM 단독": 0,
+    "RAG": 8,
+    "RAG + OpenDART": 38,
+    "lookup_used": 46,
+    "correct_when_lookup_used": 35,
+    "RAG+OpenDART - RAG": {
+     "diff": 0.42857142857142855,
+     "ci95": [
+      0.3142857142857143,
+      0.5571428571428572
+     ]
+    }
+   }
+  },
+  "unanswerable": {
+   "n": 10,
+   "LLM 단독": 10,
+   "RAG": 10,
+   "RAG + OpenDART": 10
+  },
+  "no_lookup_reason_70": {
+   "no numeric intent": [
+    "human-004",
+    "human-005",
+    "human-007",
+    "human-009",
+    "human-013",
+    "human-016",
+    "human-020",
+    "human-022"
+   ],
+   "no_data": [
+    "human-011",
+    "human-015",
+    "human-039",
+    "human-044",
+    "human-057"
+   ],
+   "not_answerable": [
+    "human-021",
+    "human-036",
+    "human-038",
+    "human-042",
+    "human-051",
+    "human-054",
+    "human-055",
+    "human-060",
+    "human-065",
+    "human-067",
+    "human-068"
+   ]
+  },
+  "company_value_12": [
+   {
+    "qid": "human-001",
+    "question": "2024년 삼성전자랑 LG전자 중 연결 매출이 더 큰 곳은 어디고, 차이는 얼마야?",
+    "cause": "조회 맞음 / 판정 규칙",
+    "note": "조회 차이 213조 1,427억 2,100만원 맞음. 답이 \"삼성전자, 차이: …\"로 비교어가 없어 자동 판정이 회사를 못 읽음"
+   },
+   {
+    "qid": "human-003",
+    "question": "2023년 말 삼성전자와 SK하이닉스의 연결 자산총계를 비교해 주세요. 어느 회사가 얼마나 더 큰가요?",
+    "cause": "조회 맞음 / 판정 규칙",
+    "note": "조회 차이와 답 문장 모두 맞음. \"SK하이닉스의 100조 …보다\"를 자동 판정이 잘못 읽음"
+   },
+   {
+    "qid": "human-004",
+    "question": "2023년 현대차와 기아 중 연결 당기순이익이 더 큰 회사는 어디야? 비지배지분까지 포함한 전체 순이익으로 봐줘.",
+    "cause": "조회 안 함 (규칙)",
+    "note": "RAG로 넘어가 기아 순이익 8,777,817을 현대차 값으로 적고 단위도 틀림"
+   },
+   {
+    "qid": "human-005",
+    "question": "2024년 말 SK텔레콤과 LG전자의 연결 부채총계를 비교하면 어느 회사가 더 큰가?",
+    "cause": "조회 안 함 (규칙)",
+    "note": "RAG로 넘어가 답 거부"
+   },
+   {
+    "qid": "human-007",
+    "question": "2022년 사업보고서 기준으로, 2022년 말 한전과 HMM 중 연결 자본총계가 더 큰 쪽은 어디야?",
+    "cause": "조회 안 함 (규칙)",
+    "note": "RAG로 넘어가 답 거부. 정답 청크도 top-5에 없음"
+   },
+   {
+    "qid": "human-009",
+    "question": "2024년 두나무와 SK텔레콤 중 연결 당기순이익이 더 큰 회사는 어디인가요? 지배기업 소유주 귀속분이 아닌 전체 순이익으로 비교해 주세요.",
+    "cause": "조회 안 함 (규칙)",
+    "note": "RAG로 넘어가 답 거부"
+   },
+   {
+    "qid": "human-011",
+    "question": "2022년 LG전자와 삼성전자의 사업보고서상 연구개발비용 총액을 비교하라. 두 회사 중 더 큰 곳과 그 금액 차이는?",
+    "cause": "조회 값 없음 (API 밖)",
+    "note": "연구개발비용 총액은 OpenDART에 없음. RAG로 넘어가 답 거부"
+   },
+   {
+    "qid": "human-013",
+    "question": "2023년 LG전자와 SK텔레콤 중 본사 법인 직원 수가 더 많은 곳은 어디야? 사업보고서 직원 현황의 연말 합계로 비교해줘.",
+    "cause": "조회 안 함 (규칙)",
+    "note": "RAG로 넘어가 답 거부"
+   },
+   {
+    "qid": "human-016",
+    "question": "2022년 HMM과 두나무 중 연결 매출이 더 큰 곳은 어디야?",
+    "cause": "조회 안 함 (규칙)",
+    "note": "RAG로 넘어가 틀린 값으로 두나무가 더 크다고 답함. 정답 청크도 top-5에 없음"
+   },
+   {
+    "qid": "human-018",
+    "question": "2024년 삼성전자와 기아의 연결 영업이익을 비교하면 어느 회사가 얼마나 더 큰가요?",
+    "cause": "정답",
+    "note": "조회 차이 20조 588억 2,200만원과 회사 모두 맞음"
+   },
+   {
+    "qid": "human-020",
+    "question": "2022년 현대자동차와 LG전자의 별도 매출액을 비교하면 어느 회사가 더 큰가?",
+    "cause": "조회 안 함 (규칙)",
+    "note": "RAG로 넘어가 답 거부. 정답 청크도 top-5에 없음(별도 매출 질문)"
+   },
+   {
+    "qid": "human-022",
+    "question": "2023년 삼성전자와 LG전자 중 보통주 1주당 연간 현금배당금을 더 많이 준 회사는 어디야? 중간배당까지 합쳐서.",
+    "cause": "조회 안 함 (규칙)",
+    "note": "RAG로 넘어가 답 거부"
+   }
+  ],
+  "grading_check": {
+   "LLM 단독": {
+    "rule_12_7": 0,
+    "with_text": 0,
+    "flips": []
+   },
+   "RAG": {
+    "rule_12_7": 8,
+    "with_text": 16,
+    "flips": [
+     {
+      "qid": "human-028",
+      "key": 26158985000000.0,
+      "text": "삼성전자의 연결 영업이익은 2023년 6,566,976백만원에서 2024년 32,725,961백만원으로 증가하였으며, 증가 금액은 26,159,985백만원입니다."
+     },
+     {
+      "qid": "human-033",
+      "key": 32874327000000.0,
+      "text": "KB금융의 연결 자산총계는 2023년 말 530,012,853백만원에서 2024년 말 562,887,180백만원으로 증가하여 32,874,327백만원 (32조 8,743억원) 증가했습니다."
+     },
+     {
+      "qid": "human-037",
+      "key": -166722000000.0,
+      "text": "하이닉스의 연결 재고자산은 2023년 말 13,480,659백만원에서 2024년 말 13,313,937백만원으로 166,722백만원 줄었습니다."
+     },
+     {
+      "qid": "human-045",
+      "key": -4565288078131.0,
+      "text": "2024년 연결 영업활동현금흐름은 1,399,052,910,342 백만원이고, 2023년은 (3,166,235,167,789) 백만원입니다. 따라서 2023년에서 2024년 사이의 변화량은 1,399,052,910,342 - (-3,166,235,167,789) = 4,565,288,078,131 백만원입니다."
+     },
+     {
+      "qid": "human-047",
+      "key": 3641045000000.0,
+      "text": "현대자동차의 별도 당기순이익은 2022년 대비 2023년에 3,638,949백만원 증가했습니다. 이는 2022년의 3,701,958백만원에서 2023년의 7,343,003백만원으로 증가한 결과입니다."
+     },
+     {
+      "qid": "human-056",
+      "key": 66348948000000.0,
+      "text": "보고서에서 제공된 2024년의 연결 매출원가 금액은 직접적으로 명시되어 있지 않습니다. 제 23기의 매출원가는 66,348,948 백만원으로 기재되어 있지만, 이는 2023년 데이터를 반영한 것으로 보입니다. 따라서 2024년의 정확한 연결 매출원가는 보고서에서 확인할 수 없습니다."
+     },
+     {
+      "qid": "human-067",
+      "key": 7535228000000.0,
+      "text": "한전 2024년 연결 재무제표의 금융비용은 금융수익에서 금융원가와 기타 금융비용을 차감한 값으로 계산됩니다. 제공된 데이터에 따르면 금융수익은 3,448,177백만원, 금융원가는 7,535,228백만원, 기타금융비용은 4,177백만원입니다. 따라서 금융비용은 7,535,228 + 4,177 - 3,448,177 = 4,264,228 백만원으로, 원 단위로 환산하면 4,264,228,000,000원입니다."
+     },
+     {
+      "qid": "human-070",
+      "key": 22910149000000.0,
+      "text": "국민은행의 2024년 말 연결 재무제표에 잡힌 현금 및 예치금은 22,910,149 백만원으로, 원 단위로 환산하면 2,291,014,900,000원입니다."
+     }
+    ]
+   },
+   "RAG + OpenDART (12/2 개선, 주 결과)": {
+    "rule_12_7": 38,
+    "with_text": 42,
+    "flips": [
+     {
+      "qid": "human-026",
+      "key": -26.57,
+      "text": "-26.57%"
+     },
+     {
+      "qid": "human-032",
+      "key": -54.79,
+      "text": "-54.79%"
+     },
+     {
+      "qid": "human-046",
+      "key": -0.45,
+      "text": "-0.45%"
+     },
+     {
+      "qid": "human-067",
+      "key": 7535228000000.0,
+      "text": "한전 2024년 연결 재무제표의 금융비용은 금융수익에서 금융원가와 기타 금융비용을 차감한 값으로 계산됩니다. 제공된 데이터에 따르면 금융수익은 3,448,177백만원, 금융원가는 7,535,228백만원, 기타금융비용은 4,177백만원입니다. 따라서 금융비용은 7,535,228 + 4,177 - 3,448,177 = 4,264,228 백만원으로, 원 단위로 환산하면 4,264,228,000,000원입니다."
+     }
+    ]
+   },
+   "검색 RAG (단위 수정 근거, 보조)": {
+    "rule_12_7": 9,
+    "with_text": 16,
+    "flips": [
+     {
+      "qid": "human-028",
+      "key": 26158985000000.0,
+      "text": "삼성전자의 연결 영업이익은 2023년 6,566,976백만원에서 2024년 32,725,961백만원으로 증가하였으며, 증가 금액은 26,159,985백만원입니다."
+     },
+     {
+      "qid": "human-033",
+      "key": 32874327000000.0,
+      "text": "KB금융의 연결 자산총계는 2023년 말 530,012,853백만원에서 2024년 말 562,887,180백만원으로 증가하여 32,874,327백만원 (32.87조원) 늘어났습니다."
+     },
+     {
+      "qid": "human-037",
+      "key": -166722000000.0,
+      "text": "하이닉스의 연결 재고자산은 2023년 말 13,480,659백만원에서 2024년 말 13,313,937백만원으로 166,722백만원 줄었습니다."
+     },
+     {
+      "qid": "human-047",
+      "key": 3641045000000.0,
+      "text": "현대자동차의 별도 당기순이익은 2022년 대비 2023년에 3,638,045백만원 증가했습니다. 이는 3조 6,380억원에 해당합니다."
+     },
+     {
+      "qid": "human-056",
+      "key": 66348948000000.0,
+      "text": "보고서에서 제공된 2024년의 연결 매출원가 금액은 직접적으로 명시되어 있지 않습니다. 제 23 기(2024년 기준)의 매출원가는 66,348,948 백만원으로 기재되어 있으나, 이는 연결 매출원가가 아닌 지배기업의 매출원가를 나타내는 것으로 보입니다. 따라서 정확한 연결 매출원가 금액을 확인할 수 없습니다."
+     },
+     {
+      "qid": "human-061",
+      "key": 55654077000000.0,
+      "text": "삼성전자의 2022년 연결 당기순이익은 55,654,077 백만원으로, 원화로 환산하면 약 556,540,770,000원입니다."
+     },
+     {
+      "qid": "human-067",
+      "key": 7535228000000.0,
+      "text": "한전 2024년 연결 재무제표의 금융비용은 금융수익에서 금융원가와 기타 금융비용을 차감한 값으로 계산됩니다. 제공된 데이터에서 금융수익은 3,448,177 백만원이고, 금융원가는 7,535,228 백만원, 기타금융비용은 4,177 백만원입니다. 따라서 금융비용은 7,535,228 + 4,177 - 3,448,177 = 4,264,228 백만원입니다. 이를 원 단위로 환산하면 4,264,228,000,000원입니다."
+     }
+    ]
+   },
+   "RAG + OpenDART (중간 방식, 참고)": {
+    "rule_12_7": 18,
+    "with_text": 23,
+    "flips": [
+     {
+      "qid": "human-037",
+      "key": -166722000000.0,
+      "text": "하이닉스의 연결 재고자산은 2023년 말 13,480,659백만원에서 2024년 말 13,313,937백만원으로 166,722백만원 줄었습니다."
+     },
+     {
+      "qid": "human-045",
+      "key": -4565288078131.0,
+      "text": "2024년 연결 영업활동현금흐름은 1,399,052,910,342 백만원이고, 2023년은 (3,166,235,167,789) 백만원입니다. 따라서 2023년에서 2024년 사이의 변화량은 1,399,052,910,342 - (-3,166,235,167,789) = 4,565,288,078,131 백만원입니다."
+     },
+     {
+      "qid": "human-056",
+      "key": 66348948000000.0,
+      "text": "보고서에서 제공된 2024년의 연결 매출원가 금액은 직접적으로 명시되어 있지 않습니다. 제 23기의 매출원가는 66,348,948 백만원으로 기재되어 있지만, 이는 2023년 데이터를 반영한 것으로 보입니다. 따라서 2024년의 정확한 연결 매출원가는 보고서에서 확인할 수 없습니다."
+     },
+     {
+      "qid": "human-067",
+      "key": 7535228000000.0,
+      "text": "한전 2024년 연결 재무제표의 금융비용은 금융수익에서 금융원가와 기타 금융비용을 차감한 값으로 계산됩니다. 제공된 데이터에 따르면 금융수익은 3,448,177백만원, 금융원가는 7,535,228백만원, 기타금융비용은 4,177백만원입니다. 따라서 금융비용은 7,535,228 + 4,177 - 3,448,177 = 4,264,228 백만원으로, 원 단위로 환산하면 4,264,228,000,000원입니다."
+     },
+     {
+      "qid": "human-070",
+      "key": 22910149000000.0,
+      "text": "국민은행의 2024년 말 연결 재무제표에 잡힌 현금 및 예치금은 22,910,149 백만원으로, 원 단위로 환산하면 2,291,014,900,000원입니다."
+     }
+    ]
+   }
+  },
+  "read_by_ai_first_pass": {
+   "RAG": 12,
+   "RAG + OpenDART": 43,
+   "diff": 0.44285714285714284,
+   "ci95": [
+    0.314,
+    0.571
+   ]
+  }
+ },
+ "H6": {
+  "pairs": 4646,
+  "hard_year": 2155,
+  "hard_section": 2491,
+  "year_neg_given_explicit_year": 2155,
+  "explicit_year_pairs": 2155,
+  "year_neg_and_section_neg_same_text": 77,
+  "reranker_rows": 16093,
+  "reranker_negatives": {
+   "neg_year": 2155,
+   "neg_section": 4646,
+   "neg_easy": 4646
+  }
+ }
+}

@@ -7,7 +7,9 @@ base_model: nlpai-lab/KURE-v1
 train_pairs: data/train/pairs_m1.jsonl   # 4,646쌍, ID는 splits/train_pairs_m1_ids.jsonl
 n_pairs: 4646
 train_companies: 20   # splits/companies.json, 평가 10개사와 겹침 0 (scripts/check_splits.py)
-negatives: hard   # 질문에 연도가 있으면 같은 회사 다른 사업연도 청크(2,155), 없으면 같은 회사 다른 섹션(2,568)
+negatives: hard   # 질문에 연도가 있으면 같은 회사 다른 사업연도 청크(2,155), 없으면 같은 회사 다른 섹션(2,491)
+# 12/15 중복 집계 수정, 학습에는 영향 없음: train_meta_hard.json의 "section 2,568"은 연도 음성과 본문이 같은 77쌍을 두 번 셌다
+#   (scripts/train_embedding_m.py의 neg_source_counts). 실제 학습에 쓴 음성은 쌍마다 1개, 합계 2,155 + 2,491 = 4,646.
 selection: dev dense MRR@10 (FinDartBench dev), none 0.484 / easy 0.481 / hard 0.494 / hard50 0.491 / section 0.484 (outputs/midterm/selection_embed.json)
 loss: CachedMultipleNegativesRankingLoss (mini_batch_size 8)
 batch_size: 32

@@ -94,16 +94,36 @@ def num(s):
     return float(s) if re.fullmatch(r"-?\d+(\.\d+)?", s) else None
 
 
+def question_terms(q):
+    """Whole words of the question with trailing particles removed, and runs of up to 8 adjacent words joined
+    ("상각후원가 측정 대출채권" -> "상각후원가측정대출채권"), normalised like account names."""
+    from finsight.query_meta import _stem
+    ws = re.findall(r"[^\s,.?!]+", q)
+    out = set()
+    for j, w in enumerate(ws):
+        for end in {w, _stem(w)}:
+            out |= {norm("".join(ws[i:j]) + end) for i in range(max(0, j - 7), j + 1)}
+    return out
+
+
+def pick_account(q, names):
+    """Account name mentioned in the question, or None. Deterministic order (12/15 fix, post-hoc: the old code took the
+    longest name from a set, so equal lengths such as 당기순이익 / 비지배지분 depended on Python's hash order):
+    1) the name is a whole term of the question, 2) longer name, 3) dictionary order."""
+    qn, terms = norm(q), question_terms(q)
+    cand = [n for n in set(names) if len(norm(n)) >= 2 and norm(n) in qn]
+    return min(cand, key=lambda n: (norm(n) not in terms, -len(norm(n)), norm(n), n), default=None)
+
+
 def find_metric(q, corp, years):
     """-> (source, metric) from the question text alone: ('6계정', 매출액) / ('재무제표', 유동자산) / ('주요정보', (ep, item))."""
-    qn = norm(q)
     for pat, ep, item in MAIN:
         if re.search(pat, q):
             return "주요정보", (ep, item)
     names = set()
     for y in years:
         names |= {r["account_nm"] for r in full_rows(corp, y)}
-    longest = max((n for n in names if len(norm(n)) >= 2 and norm(n) in qn), key=lambda n: len(norm(n)), default=None)
+    longest = pick_account(q, names)
     blocked = any(w in q for w in NOT_ACC6)
     for acc, syn in ACC6:
         if any(s in q for s in syn) and not blocked:

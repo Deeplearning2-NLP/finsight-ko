@@ -123,3 +123,18 @@
 | 13-9 | RAG 점검: 검색과 읽기 7/50, 1/20; 틀린 문서 거부 66/70 (지어냄 4); 근거 없는 금액 6/68 | 사람 수치 70 | 틀린 문서 67문항 생성 `$V scripts/human_test_numeric_key.py wrongdoc_gen` (12/7 1회) + 위 채점 | 같음 + 코퍼스 | `human_test/wrongdoc_rest.jsonl`, `numeric_key.json` | `bbd22c2`, `86bc093` | 42 (틀린 문서 표본) | |
 | 13-10 | 답 없는 질문 거절 10/10 ×3, OpenDART 잘못 조회 0/10 | 사람 답 없음 10 | `human_test_run.sh` (numeric_grade) | `numeric_raw.jsonl` | `human_test/numeric.json` | `5350e38` | greedy | |
 | 13-11 | 발표 예문 3개 (human-056, 067, 060) | 사람 3문항 | `$P scripts/examples_human.py` (저장 순위만) | `human_test/rankings.json`, 코퍼스 | `docs/final/examples_human.md` | `ebf5d7b` | — | 사후 |
+
+## 보고서 보완 분석 H1–H5 (모두 사후, `docs/final/report_addenda.md`·`.json`, 12/15–12/17)
+저장된 순위·답변만 다시 읽는다(H1의 BM25 + 필터·dense + 필터 순위는 저장된 BM25 점수와 dense 캐시로 새로 만듦, H4는 생성을 다시 함). bootstrap 1,000회, seed 42(사람·자체 test는 문항, FinDartBench는 근거 문맥 68개 단위). 커밋: 12/17 로컬 커밋(`git log -- docs/final/report_addenda.md`).
+
+| # | 숫자 | 평가셋·n | 스크립트·명령 | 입력 | 출력 | seed · bootstrap | 표시 |
+|---|---|---|---|---|---|---|---|
+| A-H1 | BM25 필터 없음 0.078 / + 필터 0.300 / dense + 필터 0.278·0.456, 짝지은 차이(+22.2 [+14.4, +31.1] 등), top-5 회사·연도 위치, 완화 판정(BM25 4/83, 파인튜닝 KURE 0.422 → 0.567) | 사람 90 | `$P scripts/addenda_h1_h2.py` → `$P scripts/addenda_h1_extra.py` | `$M/human_test/rankings.json`, `data/eval/human_test_v1.jsonl`, `$M/cache_v2/`(BM25·dense 점수), 코퍼스, 채점 키 | `$M/addenda/h1.json`, `h1_extra.json`, `rankings_h1.json` | 42 · 1,000 | 사후 |
+| A-H2 | 리랭킹 효과·학습 효과 R@5(슬라이드 9칸 재현)와 MRR@10 | 사람 90 / 자체 134 / FDB 1,947 | `$P scripts/addenda_h1_h2.py` (h2) | `$M/human_test/rankings.json`, `$M/rankings_evalset_v1_test.json`, `$M/rankings_test_final.json` | `$M/addenda/h2.json`, 그림 `fig_reranker_split` | 42 · 1,000 | 사후 재계산 |
+| A-H3 | RAG 오답 20건 분류(거부 12, 단위 3, 열 2, 행·연결/별도·계산 각 1), OpenDART 8/20 | 사람 수치 43 중 표본 20 | `$P scripts/addenda_h3_h5.py` (표본 추출 + AI 보조 1차 분류, 팀 검수 `$P scripts/addenda_review_xlsx.py` → `docs/deliverables/review_h3_h5.xlsx`) | `$M/human_test/numeric_raw.jsonl`, `contexts.jsonl`, `numeric_key.json` | `$M/addenda/h3.json` | 표본 42 | 사후 |
+| A-H4 | 3회 반복: RAG 70/70 같음, RAG + OpenDART 65/70 같음, 정답 8/8/8 · 38/39/38, 섞기·한 문항씩 | 사람 수치 70 | `CUDA_VISIBLE_DEVICES=<GPU> $V scripts/addenda_h4.py gen r1` (r2, r3, shuffle, single) → `$P scripts/addenda_h4.py grade` | 같음 + `data/processed/financials_a.csv`, OpenDART 캐시 | `$M/addenda/h4_*.jsonl`, `h4.json` | vLLM 엔진 42, greedy, shuffle seed 1 | 사후 (`numeric_qa_v2.py`는 커밋 `ccb4b84` 판) |
+| A-H4b | 코드 수정 후 RAG + OpenDART 39/70 (12/6 38/70), RAG 8/70 | 사람 수치 70 | `$P -m pytest -q tests/test_pick_account.py` → `$V scripts/addenda_h4.py gen fixed` → `$P scripts/addenda_h4.py grade_fixed` | 같음 | `$M/addenda/h4_fixed.jsonl`, `h4_fixed.json` | 엔진 42, greedy · 1,000 | 사후, 코드 수정 후 (헤드라인 38 유지) |
+| A-H5 | 유형별 검색 R@5·수치 정답률과 짝지은 차이, 회사+값 12문항 원인(조회 안 함 8), 채점 규칙 영향(RAG 8 → 12, RAG + OpenDART 38 → 43) | 사람 90 / 70 / 10 | `$P scripts/addenda_h3_h5.py`, `$P scripts/addenda_grading_check.py` | 위와 같음 | `$M/addenda/h5.json`, `grading_check.json` | 42 · 1,000 | 사후 (판정은 AI 보조 1차 판정, 팀 검수) |
+| A-H6 | 모델·설정표(음성 2,155 / 2,491, 리랭커 16,093행 등) | 학습 쌍 4,646 | `$P scripts/addenda_h3_h5.py` (h6_counts) | `data/train/pairs_m1.jsonl`, `outputs/midterm/*_meta_*.json`, 로그 | `$M/addenda/h6_counts.json` | — | |
+| A-문서 | `report_addenda.md`·`.json` | — | `$P scripts/addenda_build.py` (위 결과를 모아 표를 만듦) | `$M/addenda/*.json` | `docs/final/report_addenda.{md,json}` | — | |
+| A-그림 | 그림 7개(16 cm / 8 cm, 9 pt) | 각 그림 캡션 | `$P scripts/final_figures.py` | 위 행들의 출력 + `$M/addenda/h2.json` | `docs/final/fig_*.{png,pdf}`, `fig_numbers.json` | — | |

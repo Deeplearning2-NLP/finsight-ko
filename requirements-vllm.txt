@@ -1,0 +1,9 @@
+# Separate environment for LLM generation with vLLM (EXAONE-3.5-7.8B answers, Qwen2.5-7B pair generation,
+# EEVE-10.8B eval-set draft). Pinned 2026-12-17 (Python 3.10.12, CUDA 13.0 driver). Path goes to VLLM_PY in
+# scripts/local_env.sh. These scripts import only the standard library, vllm and the project's own modules.
+vllm==0.31.0
+torch==2.13.0
+transformers==5.17.0
+numpy==2.2.6
+pandas==2.3.3
+kiwipiepy==0.24.0
