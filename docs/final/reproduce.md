@@ -138,3 +138,14 @@
 | A-H6 | 모델·설정표(음성 2,155 / 2,491, 리랭커 16,093행 등) | 학습 쌍 4,646 | `$P scripts/addenda_h3_h5.py` (h6_counts) | `data/train/pairs_m1.jsonl`, `outputs/midterm/*_meta_*.json`, 로그 | `$M/addenda/h6_counts.json` | — | |
 | A-문서 | `report_addenda.md`·`.json` | — | `$P scripts/addenda_build.py` (위 결과를 모아 표를 만듦) | `$M/addenda/*.json` | `docs/final/report_addenda.{md,json}` | — | |
 | A-그림 | 그림 7개(16 cm / 8 cm, 9 pt) | 각 그림 캡션 | `$P scripts/final_figures.py` | 위 행들의 출력 + `$M/addenda/h2.json` | `docs/final/fig_*.{png,pdf}`, `fig_numbers.json` | — | |
+
+## 새로 받은 레포에서 점검 (2026-12-20)
+README 순서대로 새 clone과 새 가상환경을 만들고, 기존 `data/`·`outputs/`를 `scripts/link_data.sh`로 연결해 돌렸다.
+| 점검 | 결과 |
+|---|---|
+| `pytest -q`, `scripts/check_splits.py` | 54개 통과, 겹침 0 (`data/` 없이도 통과) |
+| GPU 없이: A-H1·A-H2, 13-1·13-2(자체·FDB), 13-7, 13-8 채점 | 저장된 결과 JSON과 완전히 같음 (13-7은 표의 숫자와 같음) |
+| 13-4 사람 test 검색, 점수 캐시 없이 GPU로 | 8개 시스템 모두 90문항의 상위 10개 순위가 같음 |
+| A-H4b RAG·RAG + OpenDART 생성 | 정답 8/70, 39/70으로 같음. 답 문장은 단독 실행이면 70/70, 서버가 바쁘면 43/70 같음 |
+| 학습(파인튜닝 KURE, KLUE-RoBERTa 리랭커, seed 42) | 쌍 수·step 수가 같고 마지막 loss가 비슷함(0.620 → 0.626, 0.273 → 0.274). **가중치 파일은 비트 단위로 같지 않다.** 다시 학습한 모델은 test로 평가하지 않았다 |
+| 2절의 데이터 생성 전체(원문 내려받기부터) | 실행하지 않음. 스크립트의 입출력으로 순서만 확인 |

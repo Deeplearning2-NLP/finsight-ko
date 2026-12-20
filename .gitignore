@@ -18,6 +18,7 @@ __pycache__/
 *.py[cod]
 .venv/
 venv/
+vllm-venv/
 .ipynb_checkpoints/
 .pytest_cache/
 *.egg-info/

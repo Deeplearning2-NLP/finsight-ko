@@ -24,7 +24,8 @@
   - 확인된 한계 (2026-10-20): FinDartBench 10개사 중 7개사는 사업연도 2022–2023 사업보고서가 없음 (삼성전자는 FY2024 섹션 II 11청크뿐, IV 없음). 표의 숫자 셀이 대부분 빠지고 머리글만 남음 (예: 한국전력 II/6 "나. 생산실적 (단위 : GWh) 사업구분 구분 2024년 …"에 값 없음). 같은 문단이 II와 IV에 중복되는 경우 있음 (HMM FY2024 II/8 = IV/1).
 - FinDartBench: CC BY-NC 4.0 — 수업용 비상업 사용, 재배포 금지.
 - OpenDART: 무료 인증키(개인 1개), 일 호출 한도 있음(약 2만 건으로 알려짐, 이용현황에서 확인), 키 비공개.
-- AutoRAG 벤치마크: 저장소 라이선스 확인 후 기재.
+- AutoRAG 벤치마크(https://github.com/Marker-Inc-Korea/AutoRAG-example-korean-embedding-benchmark): 저장소에 라이선스 표기가 없음(2026-12-20 확인). 재배포하지 않음.
+- Ko-StrategyQA(https://huggingface.co/datasets/taeminlee/Ko-StrategyQA): 데이터셋 카드에 라이선스 표기가 없음(2026-12-20 확인). 재배포하지 않음.
 
 ## LLM 생성 데이터
 | 데이터 | 생성 모델 | 생성 수 | 사람 검수 수 | 사람 직접 작성 수 |
